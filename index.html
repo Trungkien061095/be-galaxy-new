@@ -32,6 +32,19 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
 .hero h1 span{color:#c9b4ff;display:inline;margin-left:10px}
 .lvl-badge{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:rgba(255,255,255,.16);border:none;color:#ffd86f;font-size:17px;font-weight:800;padding:6px 14px;border-radius:30px;cursor:pointer}
 .lvl-badge:active{transform:scale(.95)}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,5,40,.72);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.modal-box{background:linear-gradient(160deg,#3a1fa0,#24126e);border-radius:30px;padding:22px;width:100%;max-width:940px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5);-webkit-user-select:none}
+.modal-box h3{margin:0 0 4px;font-size:30px}
+.modal-box .tip{margin-bottom:12px}
+.lvl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.lvl-btn{border:none;border-radius:22px;padding:14px 16px;text-align:left;background:rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;line-height:1.25}
+.lvl-btn small{display:block;font-size:15px;font-weight:600;opacity:.85;margin-top:3px}
+.lvl-btn.cur{background:var(--gold);color:#4b2b00}
+.lvl-btn.custom{grid-column:1/-1;background:rgba(255,255,255,.2)}
+.lvl-btn.custom.cur{background:var(--gold)}
+.lvl-btn:active{transform:scale(.97)}
+.modal-close{margin-top:14px;border:none;border-radius:40px;background:#fff;color:#3a1fa0;font-size:22px;font-weight:900;padding:12px 34px}
 .bear{font-size:clamp(46px,6vw,56px);animation:float 3.5s ease-in-out infinite;position:relative;line-height:1;margin-left:auto}
 .bear::after{content:"";position:absolute;left:50%;top:50%;width:108%;aspect-ratio:1;transform:translate(-50%,-52%);border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(190,220,255,.14);pointer-events:none}
 @keyframes float{50%{transform:translateY(-3px) rotate(3deg)}}
@@ -98,8 +111,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
 .flip.open .in{transform:rotateY(180deg)}
 .flip .f,.flip .b{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
 .flip .b{background:linear-gradient(160deg,#9b7bff,#5b3bd0);font-size:64px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
-.flip .f{background:#fff;font-size:82px;transform:rotateY(180deg);box-shadow:0 8px 0 rgba(0,0,0,.2)}
-.flip .f svg{width:84px;height:84px}
+.flip .f{background:#fff;font-size:var(--fs,82px);transform:rotateY(180deg);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.flip .f svg{width:var(--sv,84px);height:var(--sv,84px)}
 .flip.match .f{background:#d9ffe9}
 /* WIN */
 .win{align-items:center;justify-content:center;text-align:center;gap:10px}
@@ -247,16 +260,28 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
 
     <div class="panel"><h3>🚀 Tăng tốc độ khó tổng quát</h3>
       <div class="row">Mức độ hiện tại:
-        <select id="sLevel">
-          <option value="1">Mức 1 · Làm quen (ít lựa chọn, đếm 1–5)</option>
-          <option value="2">Mức 2 · Luyện tập (4 lựa chọn, đếm đến 10)</option>
-          <option value="3">Mức 3 · Thử thách nhẹ (nhiều lựa chọn hơn)</option>
-        </select>
+        <select id="sLevel"></select>
       </div>
       <div class="tip">Tăng mức độ chỉ nên thực hiện khi bé vui vẻ và hiểu bài. Bé đọc số đến 50 không đồng nghĩa đã hiểu số lượng; hãy cho bé đếm đồ vật thật.</div>
       <div style="margin-top:8px">
         <button class="boost" id="btnSkipBasic">⚡ Bé đã biết số 1–20 (Mở thẳng số 21–50)</button>
         <button class="boost" id="btnBoostAll">🚀 Tăng nhanh +1 bậc độ khó</button>
+      </div>
+    </div>
+
+    <div class="panel"><h3>🎛️ Tùy chỉnh độ khó (phụ huynh)</h3>
+      <div class="tip">Đổi bất kỳ mục nào bên dưới, app sẽ chuyển sang chế độ “Tùy chỉnh” và bắt đầu từ mức đang chọn. Bé cũng chọn lại được Mức 1–10 bất cứ lúc nào ở nút Level trên màn hình chính.</div>
+      <div class="row">Số lựa chọn khi chọn đáp án: <select id="cChoices"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+      <div class="row">Đếm đồ vật tối đa đến: <select id="cCount"><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select></div>
+      <div class="row">Bóng bay: tối đa cùng lúc <select id="cBal"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option></select> · tốc độ bay
+        <select id="cSpeed"><option value="11">Rất chậm</option><option value="9">Chậm</option><option value="7">Vừa</option><option value="5.5">Nhanh</option><option value="4">Rất nhanh</option></select></div>
+      <div class="row">Lật hình: ván đầu có <select id="cPairs"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select> cặp (ván sau thêm 1 cặp)</div>
+      <div class="row">Số lượt mỗi trò chơi: <select id="sRounds"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
+      <div class="row">Số từ trong một chủ đề: <select id="sPer"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+      <div class="row">Từ mới mỗi ngày (toàn app): <select id="sNew"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="cSimple"> Chỉ hỏi kiểu đơn giản “Where is…?”</label>
+        <label class="chk"><input type="checkbox" id="cHint"> Câu hỏi gợi ý nâng cao</label>
       </div>
     </div>
 
@@ -267,19 +292,10 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
           <option value="all">Học tất cả từ mỗi ngày</option>
         </select>
       </div>
-      <div class="row">Số từ trong một chủ đề:
-        <select id="sPer"><option>4</option></select>
-      </div>
-      <div class="row">Từ mới tối đa mỗi ngày (toàn app):
-        <select id="sNew"><option>2</option><option>3</option></select>
-      </div>
-      <div class="row">Số lượt mỗi trò chơi:
-        <select id="sRounds"><option>5</option><option>6</option></select>
-      </div>
       <div class="tip">Gợi ý: mỗi lần chỉ học 5–10 phút. Một vài từ bé dùng được trong sinh hoạt có giá trị hơn học thật nhiều từ nhưng không nhớ lâu.</div>
       <div class="row">Chủ đề và trò chơi đang bật:</div>
       <div id="sFilters"></div>
-      <div class="tip" style="margin-top:8px">Tối đa 3 từ mới mỗi ngày cho toàn ứng dụng; ưu tiên ôn lại. Hãy dừng khi bé mệt hoặc mất hứng thú.</div>
+      <div class="tip" style="margin-top:8px">Số từ mới mỗi ngày được chia đều giữa các chủ đề đang bật; từ cũ vẫn được ôn lại. Hãy dừng khi bé mệt hoặc mất hứng thú.</div>
       <button id="sRegen">↻ Tạo lại bài hôm nay</button>
     </div>
 
@@ -305,6 +321,15 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
     </div>
   </div>
 </section>
+
+<div class="modal" id="lvlModal">
+  <div class="modal-box">
+    <h3>🚀 Chọn cấp độ</h3>
+    <div class="tip">Chọn mức phù hợp với bé. Mức càng cao: nhiều lựa chọn hơn, bóng bay nhanh hơn, nhiều từ mới hơn mỗi ngày.</div>
+    <div class="lvl-grid" id="lvlList"></div>
+    <div style="text-align:center"><button class="modal-close" id="lvlClose">Đóng</button></div>
+  </div>
+</div>
 
 <div class="coach" id="coach">🐻</div>
 <button class="gear" id="gear" aria-label="parents">⚙️</button>
@@ -394,18 +419,45 @@ const store={
   get(){try{return JSON.parse(localStorage.getItem('begalaxy')||'{}')}catch(e){return{}}},
   set(o){try{localStorage.setItem('begalaxy',JSON.stringify(o))}catch(e){}}
 };
+/* ---------- 10 CẤP ĐỘ (Mức 2/4/6 tương đương Level 1/2/3 cũ) ---------- */
+const LEVELS=[null,
+ {em:'🐣',name:'Khởi động',     choices:2,shadow:2,countMax:3, countCh:3,bal:4, dur:10, pairs:[2,2],rounds:3, perDay:3, newPerDay:1, simple:true, hint:false},
+ {em:'🌱',name:'Làm quen',      choices:3,shadow:3,countMax:5, countCh:3,bal:5, dur:9,  pairs:[2,3],rounds:5, perDay:4, newPerDay:3, simple:true, hint:false},
+ {em:'🌿',name:'Tập đi',        choices:3,shadow:3,countMax:7, countCh:3,bal:6, dur:8,  pairs:[3,3],rounds:5, perDay:4, newPerDay:3, simple:false,hint:false},
+ {em:'🚀',name:'Luyện tập',     choices:4,shadow:4,countMax:10,countCh:4,bal:7, dur:7,  pairs:[3,4],rounds:5, perDay:4, newPerDay:3, simple:false,hint:false},
+ {em:'⭐',name:'Khá',           choices:5,shadow:4,countMax:10,countCh:4,bal:8, dur:6.3,pairs:[4,4],rounds:5, perDay:4, newPerDay:3, simple:false,hint:false},
+ {em:'👑',name:'Thử thách nhẹ', choices:6,shadow:4,countMax:10,countCh:4,bal:9, dur:5.5,pairs:[4,5],rounds:6, perDay:4, newPerDay:3, simple:false,hint:true},
+ {em:'🔥',name:'Nhanh',         choices:6,shadow:5,countMax:15,countCh:5,bal:10,dur:5,  pairs:[5,5],rounds:6, perDay:5, newPerDay:4, simple:false,hint:true},
+ {em:'💎',name:'Giỏi',          choices:6,shadow:5,countMax:20,countCh:5,bal:11,dur:4.5,pairs:[5,6],rounds:8, perDay:6, newPerDay:5, simple:false,hint:true},
+ {em:'🏆',name:'Siêu giỏi',     choices:8,shadow:6,countMax:20,countCh:6,bal:12,dur:4,  pairs:[6,6],rounds:8, perDay:8, newPerDay:6, simple:false,hint:true},
+ {em:'🌌',name:'Bậc thầy',      choices:8,shadow:6,countMax:20,countCh:6,bal:14,dur:3.5,pairs:[6,8],rounds:10,perDay:10,newPerDay:8, simple:false,hint:true}
+];
+const levelDesc=l=>`${l.choices} lựa chọn · đếm đến ${l.countMax} · ${l.newPerDay} từ mới/ngày`;
+const customFrom=p=>({choices:p.choices,countMax:p.countMax,bal:p.bal,dur:p.dur,pairsStart:p.pairs[0],rounds:p.rounds,perDay:p.perDay,newPerDay:p.newPerDay,hint:!!p.hint,simple:!!p.simple});
+
 // Mặc định nhẹ: ưu tiên nghe hiểu, ôn tập và học ít từ mới mỗi ngày.
 const DEF={stars:0,games:0,muted:false,by:{},voice:'',rate:0.82,
-  level:2,mode:'daily',perDay:4,newPerDay:3,rounds:5,off:{},
+  level:4,mode:'daily',perDay:4,newPerDay:3,rounds:5,off:{},
   prog:{},
   log:{},
   daily:{date:'',sets:{},nw:{}}};
 let state=Object.assign(JSON.parse(JSON.stringify(DEF)),store.get());
-if(state.appVersion!==2){state.daily={date:'',sets:{},nw:{}};state.appVersion=2;}
+if(state.appVersion!==3){state.daily={date:'',sets:{},nw:{}};state.appVersion=3;}
 // Giới hạn an toàn cho lượng học ở lứa tuổi mầm non; giữ nguyên tiến độ đã lưu.
-state.perDay=Math.min(Number(state.perDay)||4,4);
-state.newPerDay=Math.min(Number(state.newPerDay)||3,3);
-state.rounds=Math.min(Number(state.rounds)||5,5);
+if(state.lvlVer!==3){const m={1:2,2:4,3:6};state.level=m[state.level]||4;state.lvlVer=3;}   // chuyển Level 1–3 cũ sang thang 10 mức
+if(state.level!=='custom'&&!LEVELS[state.level])state.level=4;
+state.perDay=Math.min(12,Math.max(3,Number(state.perDay)||4));
+state.newPerDay=Math.min(10,Math.max(1,Number(state.newPerDay)||3));
+state.rounds=Math.min(10,Math.max(3,Number(state.rounds)||5));
+function P(){   // thông số độ khó đang dùng
+  if(state.level==='custom'){
+    const b=Object.assign({},LEVELS[4],customFrom(LEVELS[4]),state.custom||{});
+    b.shadow=Math.min(b.choices,5);b.countCh=Math.min(b.choices,6);b.pairs=[b.pairsStart,Math.min(8,b.pairsStart+1)];
+    return b;
+  }
+  return LEVELS[state.level]||LEVELS[4];
+}
+function lvlLabel(){return state.level==='custom'?'🎛️ Tùy chỉnh':`${LEVELS[state.level].em} Level ${state.level} · ${LEVELS[state.level].name}`;}
 const save=()=>store.set(state);
 
 /* ---------- DATE / RANDOM HELPERS ---------- */
@@ -429,27 +481,31 @@ function themePoolByLevel(t){
 
 function genSet(t){
   if(!state.daily||!state.daily.nw)state.daily={date:today(),sets:{},nw:{}};
-  const pool = themePoolByLevel(t);
+  const pool=themePoolByLevel(t);
   if(state.mode==='all')return{items:pool.slice(),fresh:[]};
-  const N=Math.min(Math.max(state.perDay,4),pool.length);
-  const p=state.prog[t.id]||{};
-  const unseen=pool.filter(i=>!seenItem(t.id,i[0]));
-  const seen=pool.filter(i=>seenItem(t.id,i[0]));
-  // Chia đều từ mới giữa các chủ đề và xoay vòng theo ngày, tránh chủ đề đầu danh sách chiếm hết lượt.
+
+  // Phân bổ tổng số từ mới và tổng số thẻ trong ngày trên TOÀN ứng dụng,
+  // thay vì nhân số lượng lên theo số chủ đề đang bật.
   const active=enabledThemes();
   const dayNumber=Math.floor(new Date(today()+'T00:00:00').getTime()/86400000);
-  const offset=active.length?dayNumber%active.length:0;
-  const rotated=active.slice(offset).concat(active.slice(0,offset));
-  const dailyNewLimit=Math.min(Number(state.newPerDay)||3,3,active.length);
-  const getsNew=rotated.slice(0,dailyNewLimit).some(x=>x.id===t.id);
-  const nNew=getsNew?Math.min(unseen.length,1,N):0;
-  let items=unseen.slice(0,nNew);
-  const review=sshuffle(seen,t.id+today()).sort((a,b)=>(p[a[0]].c||0)-(p[b[0]].c||0));
-  items=items.concat(review.slice(0,N-items.length));
-  if(items.length<N)items=items.concat(unseen.slice(nNew,nNew+N-items.length));
-  const fresh=items.filter(i=>!seenItem(t.id,i[0])).map(i=>i[0]);
+  const rotated=active.slice(dayNumber%active.length).concat(active.slice(0,dayNumber%active.length));
+  const totalNew=Math.max(1,Number(state.newPerDay)||3);
+  const totalCards=Math.max(totalNew,Number(state.perDay)||4);
+  const rank=rotated.findIndex(x=>x.id===t.id);
+  if(rank<0)return{items:[],fresh:[]};
+  const share=(total,idx)=>Math.floor(total/active.length)+(idx<total%active.length?1:0);
+  const targetNew=share(totalNew,rank);
+  const targetCards=share(totalCards,rank);
+  const progress=state.prog[t.id]||{};
+  const unseen=pool.filter(i=>!seenItem(t.id,i[0]));
+  const seen=pool.filter(i=>seenItem(t.id,i[0]));
+  const fresh=unseen.slice(0,targetNew);
+  const review=sshuffle(seen,t.id+today()).sort((a,b)=>(progress[a[0]]?.c||0)-(progress[b[0]]?.c||0));
+  let items=[...fresh,...review.slice(0,Math.max(0,targetCards-fresh.length))];
+  // Chỉ lấy thêm từ mới khi chủ đề chưa đủ từ đã học để ôn; vẫn không vượt hạn mức từ mới toàn app.
+  items=items.slice(0,targetCards);
   items.sort((a,b)=>pool.indexOf(a)-pool.indexOf(b));
-  return{items,fresh};
+  return{items,fresh:fresh.map(i=>i[0])};
 }
 function ensureDaily(){const d=today();if(state.daily.date!==d){state.daily={date:d,sets:{},nw:{}};save();}}
 function dailyItems(t){
@@ -462,11 +518,12 @@ function dailyItems(t){
 function resetDaily(){state.daily={date:'',sets:{},nw:{}};save();}
 
 function gamePool(){
-  const ts=enabledThemes().filter(t=>t.type==='emoji'||t.type==='shape');
-  const base=ts.length?ts:THEMES.filter(t=>t.type==='emoji'||t.type==='shape');
-  let pool=base.flatMap(dailyItems);
+  // Dùng các thẻ của mọi chủ đề đang bật để trò chơi ôn đúng nội dung bé đang học.
+  // Numbers/Colors cũng có renderer riêng nên có thể dùng chung trong các trò nhận diện.
+  const base=enabledThemes();
+  let pool=base.flatMap(t=>dailyItems(t));
   if(pool.length<8){
-    const extra=shuffle(base.flatMap(t=>t.items)).filter(i=>!pool.includes(i));
+    const extra=shuffle(base.flatMap(t=>t.items)).filter(i=>!pool.some(x=>x[2]===i[2]&&x[0]===i[0]));
     pool=pool.concat(extra.slice(0,8-pool.length));
   }
   return pool;
@@ -554,8 +611,7 @@ function refreshStars(){
   $('#starTotal').textContent=state.stars;
   document.querySelectorAll('.starCopy').forEach(e=>e.textContent=state.stars);
   $('#muteBtn').textContent=state.muted?'🔇':'🔊';
-  const lvlNames={1:'🌱 Level 1 · Làm quen',2:'🚀 Level 2 · Luyện tập',3:'👑 Level 3 · Thử thách nhẹ'};
-  $('#lvlBadge').textContent=lvlNames[state.level]||lvlNames[2];
+  $('#lvlBadge').textContent=lvlLabel();
 }
 function cardVisual(theme,item){
   const [w,v]=item;
@@ -605,21 +661,26 @@ function coach(){
 
 /* ---------- HOME & QUICK DIFFICULTY ---------- */
 function applyLevel(lvl, announce=false){
-  state.level = lvl;
-  if(lvl===1){ state.perDay=4; state.newPerDay=3; state.rounds=5; state.rate=0.78; }
-  else if(lvl===2){ state.perDay=4; state.newPerDay=3; state.rounds=5; state.rate=0.84; }
-  else { state.perDay=4; state.newPerDay=3; state.rounds=6; state.rate=0.9; }
+  if(lvl==='custom'){ if(!state.custom) state.custom=customFrom(P()); state.level='custom'; }
+  else state.level=lvl;
+  const p=P();
+  state.perDay=p.perDay; state.newPerDay=p.newPerDay; state.rounds=p.rounds;   // tốc độ giọng đọc do phụ huynh chọn riêng
   save();resetDaily();renderHome();refreshStars();
-  if(announce){
-    const msg = lvl===1?'Level 1':(lvl===2?'Level 2!':'Level 3! Super challenge!');
-    say(msg);
-  }
+  if(announce) say(lvl==='custom'?'Custom level':`Level ${lvl}!`);
 }
-$('#lvlBadge').onclick=()=>{
-  sfx.tap();
-  const next = state.level>=3 ? 1 : state.level+1;
-  applyLevel(next, true);
-};
+function renderLvlList(){
+  $('#lvlList').innerHTML=LEVELS.slice(1).map((l,i)=>{const n=i+1;
+    return `<button class="lvl-btn ${state.level===n?'cur':''}" data-lv="${n}">${l.em} Level ${n} · ${l.name}<small>${levelDesc(l)}</small></button>`;}).join('')+
+    `<button class="lvl-btn custom ${state.level==='custom'?'cur':''}" data-lv="custom">🎛️ Tùy chỉnh<small>Theo cài đặt riêng của phụ huynh (giữ nút ⚙️ 3 giây ở góc trái dưới để chỉnh chi tiết)</small></button>`;
+}
+const closeLvl=()=>$('#lvlModal').classList.remove('on');
+$('#lvlBadge').onclick=()=>{sfx.tap();renderLvlList();$('#lvlModal').classList.add('on');};
+$('#lvlClose').onclick=closeLvl;
+$('#lvlModal').addEventListener('click',e=>{if(e.target.id==='lvlModal')closeLvl();});
+$('#lvlList').addEventListener('click',e=>{
+  const b=e.target.closest('.lvl-btn');if(!b)return;
+  sfx.tap();applyLevel(b.dataset.lv==='custom'?'custom':+b.dataset.lv,true);renderLvlList();setTimeout(closeLvl,350);
+});
 
 function renderHome(){
   const ts=THEMES.filter(t=>!state.off['t_'+t.id]),gs=enabledGames();
@@ -680,18 +741,18 @@ const SHAPE_HINTS = {
 };
 function buildPrompt(theme, target){
   const w = target[0];
-  if(state.level===1) return {text:`Where is "${w}"?`, speech:`Where is ${w}?`};
+  if(P().simple) return {text:`Where is "${w}"?`, speech:`Where is ${w}?`};
   if(theme.id==='actions') return {text:`Can you ${w}?`, speech:`Can you ${w}?`};
   if(theme.id==='feelings') return {text:`Find the ${w} face!`, speech:`Can you find the ${w} face?`};
   if(theme.id==='shapes'){
-    if(state.level===3 && SHAPE_HINTS[w]){
+    if(P().hint && SHAPE_HINTS[w]){
       return {text:`${SHAPE_HINTS[w]}! (${w})`, speech:`${SHAPE_HINTS[w]}. Find the ${w}!`};
     }
     return {text:`Find the ${w}!`, speech:`Can you find the ${w}?`};
   }
   if(theme.id==='numbers'){
     const n = +target[1];
-    if(state.level===3 && n>1){
+    if(P().hint && n>1){
       return {text:`What comes after ${n-1}?`, speech:`What number comes after ${numToWord(n-1)}?`};
     }
     return {text:`Tap number ${target[1]} (${w})!`, speech:`Please tap number ${w}!`};
@@ -716,7 +777,7 @@ function startQuiz(){
 function nextRound(){
   if(q.n>=state.rounds)return finish();
   const target=q.pool[q.n%q.pool.length];
-  const numChoices = state.level===1 ? 3 : (state.level===2 ? 4 : 6);
+  const numChoices = P().choices;
   const fullPool = themePoolByLevel(cur);
   let others=shuffle(curItems.filter(i=>i!==target)).slice(0,numChoices-1);
   if(others.length<numChoices-1){
@@ -777,8 +838,8 @@ function gBalloon(){
   let n=0,ok=0,target=null,locked=false;
   $('#gArea').innerHTML=`<div class="prompt" style="position:relative;z-index:3"><button class="round" id="gRep">🔊</button><div class="bubble" id="gPrompt"></div></div><div id="sky"></div>`;
   const sky=$('#sky');
-  const maxBalloons = state.level===1 ? 5 : (state.level===2 ? 7 : 9);
-  const baseDur = state.level===1 ? 9 : (state.level===2 ? 7 : 5.5);
+  const maxBalloons = P().bal;
+  const baseDur = P().dur;
 
   function spawn(item){
     if(!gOn)return;
@@ -824,16 +885,19 @@ function gBalloon(){
 
 /* 2) Lật hình (Tăng số cặp ở Level 2 & 3) */
 function gMemory(){
-  const sizes = state.level===1 ? [2,3] : (state.level===2 ? [3,4] : [4,5]);
+  const sizes = P().pairs;
   gOpen(GAMES[1],sizes.length);
   const pool=gamePool();
   let round=0,ok=0;
   function play(){
     const pairs=sizes[round];
-    const cols=pairs<=3?3:4;
+    const total=pairs*2;
+    const cols=total<=4?4:(total===6?3:(total===8?4:(total===10?5:(total===12?6:(total===14?7:8)))));
+    const maxW=cols*160+(cols-1)*14;
+    const cell=(Math.min(maxW,window.innerWidth-48)-(cols-1)*14)/cols;
     const items=shuffle(pool).slice(0,pairs);
     const cards=shuffle([...items,...items]);
-    $('#gArea').innerHTML=`<div class="mem" style="grid-template-columns:repeat(${cols},1fr);max-width:${cols===3?560:720}px">`+
+    $('#gArea').innerHTML=`<div class="mem" style="grid-template-columns:repeat(${cols},1fr);max-width:${maxW}px;--fs:${Math.round(cell*.5)}px;--sv:${Math.round(cell*.52)}px">`+
       cards.map(it=>`<button class="flip"><div class="in"><div class="b">⭐</div><div class="f">${itemVisualHTML(it)}</div></div></button>`).join('')+`</div>`;
     const els=[...document.querySelectorAll('#gArea .flip')];
     let first=null,lock=false,matched=0;
@@ -862,7 +926,7 @@ function gMemory(){
 function gShadow(){
   const pool=shuffle(gamePool());
   const R=Math.min(state.rounds,pool.length);gOpen(GAMES[2],R);
-  const numChoices = state.level===1 ? 3 : 4;
+  const numChoices = P().shadow;
   let n=0,ok=0,target=null,locked=false;
   function next(){
     if(n>=R)return gFinish(ok);
@@ -903,15 +967,15 @@ function gCount(){
     let stageHTML='', promptTxt='', maxVal=10;
 
     if(isMath){
-      const a = 1 + (Math.random()*(state.level===3?15:8)|0);
-      const b = 1 + (Math.random()*(state.level===3?10:5)|0);
+      const a = 1 + (Math.random()*(P().hint?15:8)|0);
+      const b = 1 + (Math.random()*(P().hint?10:5)|0);
       target = a + b;
       maxVal = Math.max(20, target+5);
       promptTxt = `${a} + ${b} = ?`;
       speech = `What is ${numToWord(a)} plus ${numToWord(b)}?`;
       stageHTML = `<div style="font-size:clamp(54px,9vw,92px);font-weight:900;background:rgba(255,255,255,.14);padding:18px 42px;border-radius:32px">${a} + ${b}</div>`;
     }else{
-      const limit = state.level===1 ? 5 : 10;
+      const limit = P().countMax;
       target = 1 + (Math.random()*limit|0);
       maxVal = limit;
       const thing=things[Math.random()*things.length|0];
@@ -921,14 +985,11 @@ function gCount(){
       stageHTML = `<div class="counts" style="font-size:${sz}px">${Array.from({length:target},(_,i)=>`<span style="animation-delay:${i*.08}s">${thing}</span>`).join('')}</div>`;
     }
 
-    const numChoices = state.level===1 ? 3 : 4;
+    const numChoices = P().countCh;
     const candidates = new Set([target]);
-    while(candidates.size < numChoices){
-      const offset = (Math.random()*7|0) - 3;
-      const cand = target + offset;
-      if(cand>=1 && cand<=maxVal && cand!==target) candidates.add(cand);
-    }
-    const choices = shuffle([...candidates]);
+    const near=[];for(let v=1;v<=Math.max(maxVal,numChoices);v++)if(v!==target)near.push([v,Math.abs(v-target)+Math.random()*2.5]);
+    near.sort((a,b)=>a[1]-b[1]);
+    const choices = shuffle([target,...near.slice(0,numChoices-1).map(x=>x[0])]);
 
     $('#gArea').innerHTML=`<div class="prompt"><button class="round" id="gRep">🔊</button><div class="bubble">${promptTxt}</div></div>
       <div class="stage">${stageHTML}</div>
@@ -992,7 +1053,7 @@ function renderCal(){
     `<div class="sum"><b>${days}</b><span>ngày đã học</span></div>`+
     `<div class="sum"><b>${streak()}</b><span>ngày liên tiếp 🔥</span></div>`+
     `<div class="sum"><b>${state.stars}</b><span>tổng điểm ⭐</span></div>`+
-    `<div class="sum"><b>${knownWords()}</b><span>từ đã học</span></div>`;
+    `<div class="sum"><b>${knownWords()}</b><span>từ đã tương tác</span></div>`;
   $('#calMonth').textContent=`Tháng ${calM+1}/${calY}`;
   $('#calHead').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="dayh">${x}</div>`).join('');
   const offset=(new Date(calY,calM,1).getDay()+6)%7,dim=new Date(calY,calM+1,0).getDate();
@@ -1038,10 +1099,14 @@ function renderToday(){
     const fresh=state.daily.nw[t.id]||[];
     return `<div style="margin-top:8px"><b>${t.em} ${t.name}</b> <span class="tip">(${t.vi})</span><br>`+
       dailyItems(t).map(it=>`<span class="chip">${glyph(t,it)} ${it[0]}${fresh.includes(it[0])?' ✨':''}</span>`).join('')+`</div>`;
-  }).join('')+`<div class="tip" style="margin-top:8px">✨ = từ mới hôm nay. App giới hạn tối đa 3 từ mới/ngày trên toàn bộ chủ đề.</div>`;
+  }).join('')+`<div class="tip" style="margin-top:8px">✨ = từ mới hôm nay. Số từ mới mỗi ngày tùy theo cấp độ đang chọn.</div>`;
 }
 function renderSettings(){
-  $('#sLevel').value=String(state.level||2);
+  $('#sLevel').innerHTML=LEVELS.slice(1).map((l,i)=>`<option value="${i+1}">Mức ${i+1} · ${l.name} (${levelDesc(l)})</option>`).join('')+'<option value="custom">🎛️ Tùy chỉnh (tự đặt bên dưới)</option>';
+  $('#sLevel').value=String(state.level);
+  const pp=P(),near=(sel,v)=>{let best=null;[...sel.options].forEach(o=>{if(best===null||Math.abs(+o.value-v)<Math.abs(+best.value-v))best=o;});if(best)sel.value=best.value;};
+  near($('#cChoices'),pp.choices);near($('#cCount'),pp.countMax);near($('#cBal'),pp.bal);near($('#cSpeed'),pp.dur);near($('#cPairs'),pp.pairs[0]);
+  $('#cSimple').checked=!!pp.simple;$('#cHint').checked=!!pp.hint;
   $('#sMode').value=state.mode;$('#sPer').value=String(state.perDay);
   $('#sNew').value=String(state.newPerDay);$('#sRounds').value=String(state.rounds);
   $('#sFilters').innerHTML=
@@ -1060,26 +1125,40 @@ function openParent(){
   show('parent');
 }
 function settingsChanged(){save();resetDaily();renderHome();renderToday();refreshStars();}
-$('#sLevel').onchange=e=>{applyLevel(+e.target.value,false);renderSettings();renderToday();};
+$('#sLevel').onchange=e=>{const v=e.target.value;applyLevel(v==='custom'?'custom':+v,false);renderSettings();renderToday();};
 $('#btnSkipBasic').onclick=()=>{
   const p=(state.prog['numbers']=state.prog['numbers']||{});
   for(let i=0;i<20;i++){
     const w=NUMBER_ITEMS[i][0];
     p[w]={s:5,c:5};
   }
-  if(state.level<2) state.level=2;
+  if(state.level!=='custom'&&state.level<4) applyLevel(4);
   settingsChanged();renderSettings();
   alert('Đã đánh dấu thuộc số 1–20! Bài học số đếm hôm nay sẽ bắt đầu từ 21 đến 50.');
 };
 $('#btnBoostAll').onclick=()=>{
-  const next = Math.min(3, (state.level||2)+1);
+  if(state.level==='custom'){alert('Đang ở chế độ Tùy chỉnh. Hãy chọn một mức từ 1–10 hoặc chỉnh các mục bên dưới.');return;}
+  const next = Math.min(10, (state.level||4)+1);
   applyLevel(next,false);renderSettings();renderToday();
   alert(`Đã nâng độ khó lên Mức ${next}!`);
 };
 $('#sMode').onchange=e=>{state.mode=e.target.value;settingsChanged();};
-$('#sPer').onchange=e=>{state.perDay=+e.target.value;settingsChanged();};
-$('#sNew').onchange=e=>{state.newPerDay=+e.target.value;settingsChanged();};
-$('#sRounds').onchange=e=>{state.rounds=+e.target.value;save();};
+function setCustom(k,v){
+  if(state.level!=='custom'){state.custom=customFrom(P());state.level='custom';}
+  state.custom[k]=v;
+  const p=P();state.perDay=p.perDay;state.newPerDay=p.newPerDay;state.rounds=p.rounds;
+  settingsChanged();renderSettings();
+}
+$('#sPer').onchange=e=>setCustom('perDay',+e.target.value);
+$('#sNew').onchange=e=>setCustom('newPerDay',+e.target.value);
+$('#sRounds').onchange=e=>setCustom('rounds',+e.target.value);
+$('#cChoices').onchange=e=>setCustom('choices',+e.target.value);
+$('#cCount').onchange=e=>setCustom('countMax',+e.target.value);
+$('#cBal').onchange=e=>setCustom('bal',+e.target.value);
+$('#cSpeed').onchange=e=>setCustom('dur',+e.target.value);
+$('#cPairs').onchange=e=>setCustom('pairsStart',+e.target.value);
+$('#cSimple').onchange=e=>setCustom('simple',e.target.checked);
+$('#cHint').onchange=e=>setCustom('hint',e.target.checked);
 $('#sRegen').onclick=()=>{resetDaily();renderToday();};
 $('#sFilters').onchange=e=>{
   const c=e.target.closest('input[data-k]');if(!c)return;
@@ -1095,7 +1174,7 @@ $('#pVoice').onchange=e=>{state.voice=e.target.value;save();pickVoice();$('#voic
 $('#pRate').onchange=e=>{state.rate=parseFloat(e.target.value);save();testSay();};
 $('#pReset').onclick=()=>{
   if(confirm('Xóa toàn bộ điểm, tiến độ và lịch học? (Cài đặt được giữ lại)')){
-    const keep={muted:state.muted,voice:state.voice,rate:state.rate,level:state.level,mode:state.mode,perDay:state.perDay,newPerDay:state.newPerDay,rounds:state.rounds,off:state.off};
+    const keep={muted:state.muted,voice:state.voice,rate:state.rate,level:state.level,custom:state.custom,lvlVer:3,mode:state.mode,perDay:state.perDay,newPerDay:state.newPerDay,rounds:state.rounds,off:state.off};
     state=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);save();refreshStars();renderHome();openParent();
   }
 };
