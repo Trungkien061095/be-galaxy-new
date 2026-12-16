@@ -1,6 +1,6 @@
 // Bé Galaxy Service Worker
 // Network-first: ưu tiên nội dung mới; offline thì dùng bản cache.
-const CACHE = 'be-galaxy-20261216c';
+const CACHE = 'be-galaxy-20261216f';
 const CORE_FILES = [
   './',
   './index.html',

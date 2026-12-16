@@ -151,6 +151,95 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
 .cd.today{outline:3px solid #fff}
 .cd small{font-size:13px;color:var(--gold);font-weight:800}
 .cd.empty{visibility:hidden}
+
+/* ---------- RESPONSIVE: desktop / tablet / mobile ---------- */
+button,select{touch-action:manipulation}
+@media (max-width: 900px){
+  .screen{padding-left:18px;padding-right:18px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}
+  .planet{min-height:155px;font-size:23px}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+  .card{min-height:180px;font-size:27px}
+  .card .em{font-size:86px}.card .num{font-size:82px}
+  .title{font-size:28px}
+}
+@media (max-width: 600px){
+  html,body{overflow:hidden}
+  .screen{padding: max(env(safe-area-inset-top),8px) 11px max(env(safe-area-inset-bottom),8px)}
+  .top{height:54px;gap:7px}
+  .logo{font-size:21px;letter-spacing:0}
+  .top>div:last-child{gap:6px!important}
+  .pill{padding:7px 11px;font-size:17px;gap:5px}
+  .round{width:44px;height:44px;font-size:23px}
+  .hero{gap:8px;padding:10px 15px;margin:5px 0 9px;border-radius:22px;min-height:90px}
+  .hero h1{font-size:22px}.hero h1 span{display:block;margin:3px 0 0;font-size:13px}
+  .lvl-badge{font-size:13px;padding:5px 10px;margin-top:5px}
+  .bear{font-size:40px}.planet-deco{font-size:70px;right:-22px;top:-16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:12px}
+  .planet{min-height:122px;padding:12px 7px;border-radius:22px;font-size:19px;gap:4px}
+  .planet .em{font-size:52px}.planet small{font-size:13px}
+  .sect{font-size:20px;margin:8px 3px 0}
+  .title{font-size:19px;gap:5px;min-width:0}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:7px 0;align-content:start}
+  .card{min-height:140px;border-radius:22px;font-size:21px;gap:5px;padding:9px}
+  .card .em{font-size:65px}.card .dot{width:65px;height:65px}
+  .card .num{font-size:62px}.card .shape-box{width:68px;height:68px}
+  .card .txt{font-size:20px}.card .subtxt{font-size:13px}
+  .card .new{top:7px;left:7px;font-size:11px;padding:3px 7px}
+  .bigbtn{font-size:22px;padding:12px 30px;margin:5px auto 2px;box-shadow:0 5px 0 #c99200}
+  .prompt{gap:8px;margin:4px 0}.prompt .bubble{font-size:19px;padding:10px 13px;border-radius:22px}
+  .prog{gap:5px}.prog i{width:12px;height:12px}
+  .stage{min-height:100px}.shadow{font-size:95px}.shadow svg{width:95px;height:95px}
+  .counts{gap:6px 9px}
+  .win .bear{font-size:100px}.win h2{font-size:34px}.win .starsrow{font-size:39px;letter-spacing:2px}
+  .win>div:last-child{gap:8px!important;flex-wrap:wrap;justify-content:center}
+  .scroll{padding-bottom:18px}
+  .panel{padding:14px;border-radius:20px;margin-top:10px;font-size:15px;line-height:1.45}
+  .panel h3{font-size:19px}.panel button{font-size:15px;padding:10px 13px;border-radius:15px;margin:5px 4px 0 0}
+  .panel select{font-size:15px;padding:8px 10px;width:auto;max-width:100%}
+  .row{margin:9px 0}.chk{font-size:14px;padding:7px 10px;margin:4px 3px 0 0}.chk input{width:20px;height:20px}
+  .tip{font-size:13px}.chip{font-size:14px;padding:5px 9px}
+  .sumrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sum{padding:10px;border-radius:16px}.sum b{font-size:25px}.sum span{font-size:12px}
+  .calgrid{gap:3px}.dayh{font-size:11px}.cd,.panel .cd{font-size:14px;border-radius:10px}.cd small{font-size:10px}
+  .calnav .round{width:40px;height:40px;font-size:24px}
+  .modal{padding:8px}.modal-box{padding:15px;border-radius:20px;max-height:94dvh}
+  .modal-box h3{font-size:22px}.lvl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lvl-btn{font-size:15px;padding:11px;border-radius:15px}.lvl-btn small{font-size:11px}
+  #gear{width:43px;height:43px;font-size:20px;right:10px!important;bottom:10px!important}
+}
+@media (max-width: 380px){
+  .screen{padding-left:8px;padding-right:8px}
+  .logo{font-size:18px}.pill{font-size:15px;padding:6px 8px}
+  .round{width:40px;height:40px}.hero h1{font-size:19px}
+  .planet{min-height:110px}.planet .em{font-size:46px}
+  .card{min-height:126px}.card .em{font-size:57px}
+  .title{font-size:17px}
+}
+@media (max-height: 650px) and (max-width: 900px){
+  .top{height:48px}.hero{min-height:76px;padding-top:7px;padding-bottom:7px}
+  .planet{min-height:105px}.planet .em{font-size:45px}
+  .card{min-height:118px}.card .em{font-size:55px}
+  .cards{align-content:start}
+}
+
+
+/* BÉ TẬP VIẾT & SÁNG TẠO */
+#drawScreen .draw-work{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.draw-intro{background:rgba(255,255,255,.12);border-radius:22px;padding:10px 16px;text-align:center;font-size:clamp(15px,2vw,20px);font-weight:700}
+.draw-tabs,.draw-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;flex:none}
+.draw-tabs button,.draw-tools button{border:0;border-radius:18px;padding:10px 16px;font-size:clamp(15px,2vw,20px);font-weight:900;background:rgba(255,255,255,.16);color:#fff;touch-action:manipulation}
+.draw-tabs button.active{background:var(--gold);color:#4b2b00}
+.draw-board{position:relative;flex:1;min-height:220px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.18);touch-action:none}
+.draw-board canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.draw-tools .swatch{width:38px;height:38px;padding:0;border:4px solid #fff;border-radius:50%;font-size:0}
+.draw-tools .swatch.active{outline:4px solid var(--gold);outline-offset:2px}
+.draw-actions{display:flex;justify-content:center;gap:12px;flex:none}
+.draw-actions button{border:0;border-radius:28px;padding:12px 22px;font-size:clamp(17px,2vw,22px);font-weight:900;background:var(--gold);color:#4b2b00}
+.draw-actions .secondary{background:#fff;color:#3a1fa0}
+.draw-hint{color:#fff;text-align:center;font-weight:800;font-size:15px;min-height:22px}
+@media(max-width:700px){#drawScreen{padding: max(env(safe-area-inset-top),8px) 12px max(env(safe-area-inset-bottom),8px)}#drawScreen .top{height:48px}.draw-board{min-height:180px}.draw-intro{padding:7px 10px}.draw-tabs button,.draw-tools button{padding:8px 12px}.draw-actions button{padding:10px 17px}}
+
 </style>
 </head>
 <body>
@@ -175,6 +264,32 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
     <div class="bear" id="heroBear">🐻</div>
   </div>
   <div class="grid" id="planets"></div>
+</section>
+
+
+<!-- DRAWING / PRE-WRITING -->
+<section id="drawScreen" class="screen">
+  <div class="top">
+    <button class="round" data-go="home" aria-label="home">🏠</button>
+    <div class="title">✏️ Bé tập viết &amp; sáng tạo</div>
+    <div class="pill">⭐ <span class="starCopy">0</span></div>
+  </div>
+  <div class="draw-work">
+    <div class="draw-intro" id="drawIntro">Dùng bút cảm ứng hoặc ngón tay để chơi nhé!</div>
+    <div class="draw-tabs">
+      <button data-draw-mode="trace" class="active">〰️ Tô theo nét</button>
+      <button data-draw-mode="connect">🔵 Nối chấm</button>
+      <button data-draw-mode="color">🎨 Tô màu</button>
+    </div>
+    <div class="draw-board" id="drawBoard"><canvas id="drawGuide"></canvas><canvas id="drawInk"></canvas></div>
+    <div class="draw-tools" id="drawTools"></div>
+    <div class="draw-hint" id="drawHint">Bé đưa bút đi theo đường chấm nhé!</div>
+    <div class="draw-actions">
+      <button class="secondary" id="drawPrev">‹ Trước</button>
+      <button id="drawClear">↻ Làm lại</button>
+      <button id="drawNext">Tiếp theo ›</button>
+    </div>
+  </div>
 </section>
 
 <!-- LEARN -->
@@ -333,6 +448,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
 
 <div class="coach" id="coach">🐻</div>
 <button class="gear" id="gear" aria-label="parents">⚙️</button>
+
+
 
 <script>
 /* ---------- SVG HÌNH HỌC SẮC NÉT ---------- */
@@ -691,11 +808,13 @@ function renderHome(){
     (gs.length?`<div class="sect">🎮 Games</div>`+gs.map(g=>`
     <button class="planet" style="background:${g.color}" data-game="${g.id}">
       <div class="em">${g.em}</div>${g.name}<small>${g.vi}</small>
-    </button>`).join(''):'');
+    </button>`).join(''):'')+
+    `<div class="sect">✏️ Sáng tạo</div><button class="planet" style="background:linear-gradient(145deg,#ff9a8b,#ff6a88)" data-draw-open><div class="em">🖍️</div>Bé tập viết<small>Tô nét · Nối chấm · Tô màu</small></button>`;
 }
 $('#planets').addEventListener('click',e=>{
   const b=e.target.closest('.planet');if(!b)return;
   sfx.tap();
+  if(b.hasAttribute('data-draw-open')){window.openDrawing();return;}
   if(b.dataset.game){GAMES.find(g=>g.id===b.dataset.game).start();}
   else openLearn(b.dataset.theme);
 });
@@ -703,6 +822,59 @@ $('#heroBear').addEventListener('click',()=>{sfx.ok();say('Hello! Are you ready 
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{sfx.tap();show(b.dataset.go);if(b.dataset.go==='home')refreshStars();}));
 $('#muteBtn').onclick=()=>{state.muted=!state.muted;save();refreshStars();if(!state.muted)sfx.tap();};
 $('#calBtn').onclick=()=>{sfx.tap();openCal();};
+
+
+/* ---------- DRAWING: STYLUS + TOUCH ACTIVITIES ---------- */
+(()=>{
+ const board=$('#drawBoard'),guide=$('#drawGuide'),ink=$('#drawInk'),g=guide.getContext('2d'),c=ink.getContext('2d');
+ const tasks={
+  trace:[
+   {name:'Đường thẳng',hint:'Đưa bút từ ngôi sao bên trái sang bên phải.',path:[['M',130,250],['L',870,250]]},
+   {name:'Đường lượn sóng',hint:'Đi theo con đường uốn lượn nhé!',path:[['M',100,260],['C',250,40,350,460,500,250],['S',750,40,900,250]]},
+   {name:'Đường ziczac',hint:'Lên – xuống như ngọn núi!',path:[['M',100,360],['L',300,130],['L',500,360],['L',700,130],['L',900,360]]},
+   {name:'Hình tròn',hint:'Đi một vòng quanh hình tròn.',path:[['M',500,120],['A',500,280,160,-1.5708,4.7124]]}
+  ],
+  connect:[
+   {name:'Nối 1 – 2 – 3',hint:'Chạm lần lượt vào các chấm theo số nhé!',pts:[[180,300,'1'],[500,110,'2'],[820,300,'3']]},
+   {name:'Nối thành ngôi sao',hint:'Nối theo thứ tự 1 đến 5.',pts:[[500,70,'1'],[610,220,'2'],[790,230,'3'],[645,350,'4'],[690,500,'5']]},
+   {name:'Nối thành ngôi nhà',hint:'Nối các điểm để hoàn thành mái nhà.',pts:[[250,420,'1'],[250,230,'2'],[500,80,'3'],[750,230,'4'],[750,420,'5'],[250,420,'6']]}
+  ],
+  color:[
+   {name:'Tô quả táo',hint:'Chọn màu rồi tô bên trong quả táo nhé!',shape:'apple'},
+   {name:'Tô quả bóng',hint:'Quả bóng sẽ thật đẹp với màu bé chọn!',shape:'ball'},
+   {name:'Tô con cá',hint:'Tô màu cho chú cá đáng yêu nào!',shape:'fish'}
+  ]
+ };
+ let mode='trace',idx=0,color='#ff5c8a',drawing=false,last=null,connected=0,done=false,scaleX=1,scaleY=1;
+ const palette=['#ff5c8a','#ffb52e','#35b7ff','#55c98a','#9b75ff','#333333'];
+ function dims(){const r=board.getBoundingClientRect();return {w:r.width,h:r.height,sx:r.width/1000,sy:r.height/560};}
+ function resize(){const r=board.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);[guide,ink].forEach(el=>{el.width=Math.round(r.width*dpr);el.height=Math.round(r.height*dpr);el.style.width=r.width+'px';el.style.height=r.height+'px';});g.setTransform(guide.width/1000,0,0,guide.height/560,0,0);c.setTransform(ink.width/1000,0,0,ink.height/560,0,0);renderTask();}
+ function pathBuild(ctx,arr){ctx.beginPath();for(const a of arr){if(a[0]==='M')ctx.moveTo(a[1],a[2]);if(a[0]==='L')ctx.lineTo(a[1],a[2]);if(a[0]==='C')ctx.bezierCurveTo(...a.slice(1));if(a[0]==='S')ctx.bezierCurveTo(650,40,...a.slice(1));if(a[0]==='A')ctx.arc(a[1],a[2],a[3],a[4],a[5],!!a[6]);}}
+ function shapePath(ctx,shape){ctx.beginPath();if(shape==='apple'){ctx.moveTo(500,190);ctx.bezierCurveTo(390,90,220,180,250,350);ctx.bezierCurveTo(280,520,430,500,500,440);ctx.bezierCurveTo(570,500,720,520,750,350);ctx.bezierCurveTo(780,180,610,90,500,190);ctx.moveTo(500,185);ctx.quadraticCurveTo(490,90,570,65);ctx.quadraticCurveTo(590,135,500,185);}else if(shape==='ball'){ctx.arc(500,280,190,0,Math.PI*2);ctx.moveTo(500,90);ctx.quadraticCurveTo(420,280,500,470);ctx.moveTo(500,90);ctx.quadraticCurveTo(580,280,500,470);ctx.moveTo(310,280);ctx.quadraticCurveTo(500,220,690,280);}else{ctx.moveTo(180,280);ctx.quadraticCurveTo(500,80,820,280);ctx.quadraticCurveTo(500,480,180,280);ctx.moveTo(180,280);ctx.quadraticCurveTo(80,120,80,280);ctx.quadraticCurveTo(80,440,180,280);ctx.moveTo(820,280);ctx.lineTo(930,150);ctx.lineTo(900,280);ctx.lineTo(930,410);ctx.closePath();ctx.moveTo(650,260);ctx.arc(650,260,16,0,Math.PI*2);}}
+ function renderTask(){if(!g||!c)return;g.clearRect(0,0,1000,560);c.clearRect(0,0,1000,560);connected=0;done=false;const t=tasks[mode][idx];$('#drawIntro').textContent=t.name+' · '+(idx+1)+'/'+tasks[mode].length;$('#drawHint').textContent=t.hint;$('#drawTools').innerHTML=mode==='color'?palette.map(v=>`<button class="swatch ${v===color?'active':''}" style="background:${v}" data-color="${v}" aria-label="chọn màu"></button>`).join(''):'<span style="font-weight:800">✍️ Cầm bút hoặc dùng ngón tay</span>';
+  g.lineCap='round';g.lineJoin='round';
+  if(mode==='trace'){pathBuild(g,t.path);g.strokeStyle='#d5d5e5';g.lineWidth=32;g.stroke();g.setLineDash([5,22]);g.strokeStyle='#8f8aa8';g.lineWidth=5;g.stroke();g.setLineDash([]);g.fillStyle='#ffc83d';g.font='54px sans-serif';g.fillText('⭐',65,280);g.fillText('⭐',875,280);}
+  if(mode==='connect'){t.pts.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],32,0,Math.PI*2);g.fillStyle=i===0?'#ffcf45':'#dcecff';g.fill();g.lineWidth=5;g.strokeStyle='#6574bd';g.stroke();g.fillStyle='#28306d';g.font='bold 34px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(p[2],p[0],p[1]+1);});}
+  if(mode==='color'){shapePath(g,t.shape);g.fillStyle='#fff';g.fill();g.lineWidth=13;g.strokeStyle='#37345c';g.stroke();}
+ }
+ function openDrawing(){show('drawScreen');mode='trace';idx=0;document.querySelectorAll('[data-draw-mode]').forEach(x=>x.classList.toggle('active',x.dataset.drawMode==='trace'));resize();}
+ window.openDrawing=openDrawing;
+ window.addEventListener('resize',()=>{if($('#drawScreen').classList.contains('on'))resize();});
+ document.querySelectorAll('[data-draw-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.drawMode;idx=0;document.querySelectorAll('[data-draw-mode]').forEach(x=>x.classList.toggle('active',x===b));renderTask();}));
+ $('#drawTools').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(!b)return;color=b.dataset.color;$('#drawTools').querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x===b));});
+ function pos(e){const r=ink.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*1000,y:(e.clientY-r.top)/r.height*560};}
+ function start(e){e.preventDefault();ink.setPointerCapture?.(e.pointerId);const p=pos(e);drawing=true;last=p;if(mode==='color'){c.save();shapePath(c,tasks.color[idx].shape);c.clip();}c.beginPath();c.moveTo(p.x,p.y);c.lineCap='round';c.lineJoin='round';c.lineWidth=mode==='color'?42:22;c.strokeStyle=mode==='color'?color:'#ff8b35';if(mode==='connect')checkDot(p);}
+ function move(e){if(!drawing)return;e.preventDefault();const p=pos(e);if(mode==='connect'){checkDot(p);return;}c.lineTo(p.x,p.y);c.stroke();last=p;}
+ function end(){if(!drawing)return;drawing=false;if(mode==='color')c.restore();if(mode==='trace'&&!done)finish();}
+ function checkDot(p){const pts=tasks.connect[idx].pts;if(connected>=pts.length)return;const target=pts[connected];if(Math.hypot(p.x-target[0],p.y-target[1])<65){if(connected>0){c.beginPath();c.moveTo(pts[connected-1][0],pts[connected-1][1]);c.lineTo(target[0],target[1]);c.lineWidth=12;c.strokeStyle='#ff8b35';c.stroke();}connected++;$('#drawHint').textContent=connected===pts.length?'🎉 Bé nối đúng hết rồi!':'Tốt lắm! Tìm chấm số '+pts[connected][2]+' nhé.';if(connected===pts.length)finish();}}
+ ink.addEventListener('pointerdown',start);ink.addEventListener('pointermove',move);ink.addEventListener('pointerup',end);ink.addEventListener('pointercancel',end);
+ function finish(){if(done)return;done=true;state.stars=(state.stars||0)+1;save();refreshStars();sfx.ok();confetti(12);$('#drawHint').textContent='🌟 Tuyệt vời! Bé nhận được 1 ngôi sao!';}
+ $('#drawClear').onclick=()=>{renderTask();};
+ $('#drawPrev').onclick=()=>{idx=(idx-1+tasks[mode].length)%tasks[mode].length;renderTask();};
+ $('#drawNext').onclick=()=>{if(mode==='connect'&&connected===tasks.connect[idx].pts.length)finish();idx=(idx+1)%tasks[mode].length;renderTask();};
+ // Coloring is open-ended; award once when the child has made a few strokes.
+ let strokes=0;const oldStart=start;ink.addEventListener('pointerup',()=>{if(mode==='color'&&!done){strokes++;if(strokes>=4){finish();strokes=0;}}});
+})();
 
 /* ---------- LEARN ---------- */
 let cur=null,curItems=[];
@@ -1178,6 +1350,7 @@ $('#pReset').onclick=()=>{
     state=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);save();refreshStars();renderHome();openParent();
   }
 };
+
 
 renderHome();refreshStars();
 /* Tự cập nhật: kiểm tra bản mới mỗi lần mở app; khi có bản mới sẽ tự tải lại lúc bé quay về màn hình chính */
