@@ -1,39 +1,38 @@
-const CACHE = 'be-galaxy-v10';
+// Bé Galaxy service worker: ưu tiên bản mới từ mạng, mất mạng thì dùng bản đã lưu (offline)
+const CACHE = 'be-galaxy-20261216b';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(FILES))
+      .then(c => Promise.all(FILES.map(f => fetch(f, { cache: 'reload' }).then(r => r.ok && c.put(f, r)).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// Network-first: có mạng thì lấy bản mới nhất, mất mạng thì dùng cache dự phòng
+// Network-first: có mạng thì luôn lấy bản mới nhất (và lưu lại), không mạng/chậm quá 4 giây thì dùng bản lưu
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  if (e.request.url.startsWith('chrome-extension://')) return;
-
-  e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, copy));
-        }
-        return res;
-      })
-      .catch(() =>
-        caches.match(e.request, { ignoreSearch: true })
-          .then(hit => hit || caches.match('./index.html'))
-      )
-  );
+  const req = e.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const fromCache = () => cache.match(req, { ignoreSearch: true }).then(r => r || cache.match('./index.html'));
+    try {
+      const res = await Promise.race([
+        fetch(req, { cache: 'no-store' }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 4000))
+      ]);
+      if (res && res.ok) cache.put(req, res.clone());
+      return res;
+    } catch (err) {
+      return (await fromCache()) || Response.error();
+    }
+  })());
 });
