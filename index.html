@@ -27,15 +27,15 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
 .round{width:64px;height:64px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:32px;display:grid;place-items:center;flex:none}
 .round:active{transform:scale(.92)}
 /* HOME */
-.hero{display:flex;align-items:center;gap:24px;background:linear-gradient(120deg,#3a1fa0,#2a1580);border-radius:36px;padding:20px 36px;margin:6px 0 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden;position:relative;min-height:200px;flex:none}
-.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.1;font-weight:900}
-.hero h1 span{color:#c9b4ff;display:block}
-.lvl-badge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:rgba(255,255,255,.16);border:none;color:#ffd86f;font-size:20px;font-weight:800;padding:8px 18px;border-radius:30px;cursor:pointer}
+.hero{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#3a1fa0,#2a1580);border-radius:36px;padding:12px 36px 12px 28px;margin:2px 0 12px;box-shadow:0 6px 24px rgba(0,0,0,.3);overflow:hidden;position:relative;min-height:0;flex:none}
+.hero h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:900}
+.hero h1 span{color:#c9b4ff;display:inline;margin-left:10px}
+.lvl-badge{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:rgba(255,255,255,.16);border:none;color:#ffd86f;font-size:17px;font-weight:800;padding:6px 14px;border-radius:30px;cursor:pointer}
 .lvl-badge:active{transform:scale(.95)}
-.bear{font-size:clamp(100px,16vw,175px);animation:float 3.5s ease-in-out infinite;position:relative;line-height:1;margin-left:auto}
-.bear::after{content:"";position:absolute;left:50%;top:50%;width:112%;aspect-ratio:1;transform:translate(-50%,-52%);border-radius:50%;border:5px solid rgba(255,255,255,.55);background:rgba(190,220,255,.14);pointer-events:none}
-@keyframes float{50%{transform:translateY(-14px) rotate(3deg)}}
-.planet-deco{position:absolute;right:-60px;top:-30px;font-size:200px;opacity:.5}
+.bear{font-size:clamp(46px,6vw,56px);animation:float 3.5s ease-in-out infinite;position:relative;line-height:1;margin-left:auto}
+.bear::after{content:"";position:absolute;left:50%;top:50%;width:108%;aspect-ratio:1;transform:translate(-50%,-52%);border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(190,220,255,.14);pointer-events:none}
+@keyframes float{50%{transform:translateY(-3px) rotate(3deg)}}
+.planet-deco{position:absolute;right:-30px;top:-20px;font-size:110px;opacity:.4}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;align-content:start;overflow:auto;padding-bottom:14px}
 .planet{border:none;border-radius:34px;padding:20px 12px;color:#fff;font-weight:900;font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:180px;box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.3);transition:transform .12s}
 .planet:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
