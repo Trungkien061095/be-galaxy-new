@@ -1,5 +1,5 @@
 // Bé Galaxy service worker: ưu tiên bản mới từ mạng, mất mạng thì dùng bản đã lưu (offline)
-const CACHE = 'be-galaxy-20261216b';
+const CACHE = 'be-galaxy-20261217b';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

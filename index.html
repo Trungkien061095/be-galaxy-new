@@ -12,10 +12,10 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--bg1:#1d0f5c;--bg2:#4b2bb5;--pri:#7c4dff;--gold:#ffc83d;--ok:#3ecf8e;}
+:root{--bg1:#1d0f5c;--bg2:#4b2bb5;--pri:#7c4dff;--bg-glow:#5b3bd0;--bg-edge:#0d0638;--gold:#ffc83d;--ok:#3ecf8e;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounded Mplus 1c","Nunito",system-ui,sans-serif;background:var(--bg1);color:#fff;touch-action:manipulation}
-#stars-bg{position:fixed;inset:0;background:radial-gradient(ellipse at 70% 10%,#5b3bd0 0%,var(--bg1) 60%,#0d0638 100%);z-index:0}
+#stars-bg{position:fixed;inset:0;background:radial-gradient(ellipse at 70% 10%,var(--bg-glow) 0%,var(--bg1) 60%,var(--bg-edge) 100%);z-index:0}
 #stars-bg i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s infinite ease-in-out}
 @keyframes tw{50%{opacity:.1;transform:scale(.5)}}
 .screen{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;padding:max(env(safe-area-inset-top),16px) 24px max(env(safe-area-inset-bottom),16px)}
@@ -66,16 +66,31 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
 .cards.r3{grid-template-rows:repeat(3,minmax(0,1fr))}
 .card{position:relative;width:100%;height:100%;min-height:0;background:#fff;color:#2a1a6e;border:none;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:28px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .12s;padding:10px;overflow:hidden}
 .card:active{transform:scale(.95)}
-.card .em{font-size:102px;line-height:1}
+.card .em{font-size:min(126px,14vh);line-height:1}
 .card .dot{width:105px;height:105px;border-radius:50%;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
 .card .num{font-size:96px;font-weight:900;line-height:1;color:var(--pri)}
-.card .shape-box{width:115px;height:115px;display:grid;place-items:center}
+.card .shape-box{width:min(136px,15vh);height:min(136px,15vh);display:grid;place-items:center}
 .card .shape-box svg{width:100%;height:100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.14))}
 .card .txt{font-size:24px;text-align:center;line-height:1.1}
 .card .subtxt{font-size:18px;font-weight:700;color:#6c5ce7;margin-top:-2px}
 .card .new{position:absolute;top:8px;right:8px;left:auto;background:rgba(255,200,61,.92);color:#4b2b00;font-size:11px;font-weight:900;border-radius:12px;padding:2px 7px;z-index:2;pointer-events:none}
 .bigbtn{align-self:center;border:none;border-radius:60px;background:var(--gold);color:#4b2b00;font-size:32px;font-weight:900;padding:16px 50px;box-shadow:0 8px 0 #c99200;margin-top:6px;flex:none}
 .bigbtn:active{transform:translateY(6px);box-shadow:0 2px 0 #c99200}
+.quick-btn{display:inline-flex;align-items:center;gap:8px;margin-top:8px;margin-left:8px;background:linear-gradient(135deg,#3ecf8e,#1fa87a);border:none;color:#083825;font-size:16px;font-weight:900;padding:6px 14px;border-radius:30px;cursor:pointer;box-shadow:0 4px 0 #137a58}
+.quick-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #137a58}
+body.ui-mobile .quick-btn{font-size:13px;padding:4px 10px;margin-left:0}
+.phonics-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:20px;font-size:17px;font-weight:800;flex:none}
+.phonics-btn{border:none;border-radius:16px;padding:7px 14px;background:var(--gold);color:#4b2b00;font-size:16px;font-weight:900;cursor:pointer}
+.phonics-btn:active{transform:scale(.95)}
+.echo-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:12px}
+.echo-big{font-size:clamp(84px,16vw,148px);line-height:1}
+.echo-word{font-size:clamp(34px,6vw,54px);font-weight:900}
+.echo-vi{font-size:20px;opacity:.85;font-weight:700}
+.echo-bar{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.echo-listen{border:none;border-radius:40px;padding:14px 28px;background:rgba(255,255,255,.2);color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.echo-done{border:none;border-radius:40px;padding:14px 32px;background:var(--ok);color:#063623;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #1b8f5e}
+.echo-done:active{transform:translateY(4px);box-shadow:0 2px 0 #1b8f5e}
+
 /* QUIZ */
 .prompt{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 4px;flex:none}
 .prompt .bubble{background:rgba(255,255,255,.16);border-radius:36px;padding:10px 26px;font-size:clamp(24px,3.4vw,32px);font-weight:900;text-align:center}
@@ -203,6 +218,16 @@ body.ui-mobile .spot-next{font-size:22px;padding:11px 30px}
 .photo-row .seg{display:inline-flex;background:rgba(0,0,0,.25);border-radius:16px;padding:3px;gap:3px}
 .photo-row .seg button{margin:0;padding:7px 12px;font-size:15px;border-radius:13px;background:transparent;color:#fff;opacity:.75}
 .photo-row .seg button.on{background:var(--gold);color:#4b2b00;opacity:1}
+.photo-row .btn-cust{margin:0;padding:7px 11px;font-size:14px;border-radius:13px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.photo-row .btn-cust.has{background:rgba(62,207,142,.28);color:#c6ffdf;border:1px solid rgba(62,207,142,.5)}
+.cust-drawer{background:rgba(0,0,0,.22);border-radius:16px;padding:12px;margin:6px 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cust-item{background:rgba(255,255,255,.08);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:14px}
+.cust-item img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:#fff}
+.cust-item .cust-em{font-size:38px;line-height:64px;height:64px}
+.cust-item .cust-acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.cust-item button,.cust-item label.btn-up{margin:0;padding:5px 9px;font-size:12px;font-weight:800;border-radius:10px;border:none;background:var(--pri);color:#fff;cursor:pointer;display:inline-block}
+.cust-item button.del{background:#d6455d}
+
 
 /* PEN / TOUCH TRACE & CONNECT GAME */
 .pen-wrap{flex:1;display:flex;flex-direction:column;min-height:0;gap:10px}
@@ -229,7 +254,9 @@ body.ui-mobile .screen{padding:max(env(safe-area-inset-top),8px) 12px max(env(sa
 body.ui-mobile .top{height:52px}
 body.ui-mobile .logo{font-size:20px}
 body.ui-mobile .pill{padding:6px 12px;font-size:17px;gap:6px}
-body.ui-mobile .round{width:44px;height:44px;font-size:21px}
+body.ui-mobile .round{width:38px;height:38px;font-size:18px}
+body.ui-mobile #home .top > div:last-child{gap:6px !important}
+body.ui-mobile #home .pill{padding:5px 9px;font-size:15px;gap:4px}
 body.ui-mobile .hero{border-radius:22px;padding:10px 14px;margin:2px 0 8px;gap:10px}
 body.ui-mobile .hero h1{font-size:19px}
 body.ui-mobile .hero h1 span{display:block;margin-left:0;font-size:13px;margin-top:2px}
@@ -271,6 +298,73 @@ body.ui-mobile .panel{padding:14px;border-radius:20px;font-size:16px}
 body.ui-mobile .panel h3{font-size:20px}
 body.ui-mobile .panel button,body.ui-mobile .panel select{font-size:16px;padding:9px 14px}
 body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px}
+
+/* NEW GAMES: ODD ONE OUT, MYSTERY BOX, MATCH WORD */
+.mbox-grid{display:grid;gap:16px;margin:auto;width:100%;max-width:720px;padding:12px 0;justify-content:center}
+.mbox{position:relative;aspect-ratio:1;border:none;border-radius:28px;background:linear-gradient(150deg,#ffd86f,#f59e0b);box-shadow:0 10px 0 #c97a00,0 16px 28px rgba(0,0,0,.35);display:grid;place-items:center;font-size:64px;cursor:pointer;transition:transform .15s,background .3s;overflow:hidden}
+.mbox:active{transform:translateY(6px);box-shadow:0 4px 0 #c97a00}
+.mbox.opened{background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);cursor:default}
+.mbox.opened.found{background:#d9ffe9;outline:6px solid #3ecf8e;animation:pop .5s}
+.mbox.opened.miss{opacity:.6;animation:shake .4s}
+.mbox .m-lid{font-size:74px;line-height:1}
+.mbox .m-in{font-size:76px;line-height:1;display:grid;place-items:center;width:100%;height:100%}
+.mbox .m-in svg{width:76px;height:76px}
+.mbox .m-in .real-photo{width:88%;height:88%;object-fit:contain;border-radius:16px}
+.mw-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.15);border-radius:30px;padding:14px 32px;margin:4px auto 8px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.mw-word{font-size:clamp(34px,6vw,54px);font-weight:900;letter-spacing:1px;color:#ffd86f}
+.mw-letter{font-size:20px;font-weight:800;opacity:.92}
+body.ui-mobile .mbox{border-radius:22px;font-size:46px}
+body.ui-mobile .mbox .m-lid,body.ui-mobile .mbox .m-in{font-size:54px}
+body.ui-mobile .mbox .m-in svg{width:56px;height:56px}
+
+
+/* GUIDE BAR & DETAIL MODAL */
+.guide-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;margin:4px 0 6px;background:rgba(255,255,255,.14);border-radius:18px;font-size:16px;font-weight:700;color:#fff;flex:none}
+.guide-bar span{line-height:1.25}
+.guide-q-btn{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.22);color:#fff;font-size:17px;font-weight:900;display:grid;place-items:center;flex:none;cursor:pointer;padding:0;line-height:1}
+.guide-q-btn:active{transform:scale(.92)}
+.guide-modal{position:fixed;inset:0;z-index:30;background:rgba(10,5,40,.74);display:none;align-items:center;justify-content:center;padding:18px}
+.guide-modal.on{display:flex}
+.guide-card{background:linear-gradient(160deg,#3a1fa0,#24126e);border-radius:28px;padding:22px;width:min(92vw,460px);box-shadow:0 20px 60px rgba(0,0,0,.55);color:#fff}
+.guide-card h3{margin:0 0 10px;font-size:26px;display:flex;align-items:center;gap:8px}
+.guide-card ul{margin:0 0 16px;padding-left:20px;line-height:1.6;font-size:18px;font-weight:600}
+.guide-card li{margin-bottom:6px}
+.guide-close{width:100%;border:none;border-radius:40px;background:var(--gold);color:#4b2b00;font-size:20px;font-weight:900;padding:12px 24px;cursor:pointer}
+.guide-close:active{transform:scale(.97)}
+body.ui-mobile .guide-bar{font-size:13px;padding:5px 10px;border-radius:14px;margin:2px 0 4px}
+body.ui-mobile .guide-q-btn{width:26px;height:26px;font-size:14px}
+body.ui-mobile .guide-card{padding:18px;border-radius:22px}
+body.ui-mobile .guide-card h3{font-size:21px}
+body.ui-mobile .guide-card ul{font-size:15px}
+
+
+/* GROUP SETTINGS (Nhóm 1/2/3 + Custom) */
+.grp-section-title{font-size:16px;font-weight:800;margin:14px 0 8px;color:#fff}
+.grp-batch-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.grp-batch-btn{border:1.5px solid rgba(255,255,255,.16)!important;border-radius:999px!important;padding:8px 14px!important;font-size:14px!important;font-weight:700!important;cursor:pointer;color:#f4f7fb!important;background:#566075!important;margin:0!important;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
+.grp-batch-btn:hover{background:#647088!important}
+.grp-batch-btn.active{background:#254f4b!important;border-color:#33d196!important;color:#e9fff6!important}
+.grp-status-pill{margin-left:auto;font-size:13px;color:#d6dce8;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 12px}
+.grp-topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin-bottom:18px}
+.grp-topic-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.grp-topic-name{font-size:14.5px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px}
+.grp-topic-sub{font-size:11.5px;opacity:.75;margin-bottom:2px}
+.grp-row{width:100%!important;display:flex!important;align-items:center;justify-content:space-between;background:rgba(15,20,35,.48)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:9px!important;padding:5px 8px!important;font-size:12px!important;font-weight:600!important;color:#d6dce8!important;cursor:pointer;text-align:left;margin:0!important}
+.grp-row.active{background:#2f7d64!important;border-color:#3cd49b!important;color:#fff!important}
+.grp-custom-row{display:flex;align-items:center;justify-content:space-between;background:rgba(15,20,35,.48);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:4px 6px;font-size:11.5px;color:#d6dce8;gap:4px}
+.grp-custom-row.active{background:#384e69;border-color:#6ea8fe;color:#fff}
+.grp-custom-title{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.grp-stepper{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
+.grp-step-btn{width:20px!important;height:20px!important;min-width:20px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.3)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:13px!important;line-height:1!important;padding:0!important;margin:0!important;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.grp-step-val{min-width:26px;text-align:center;font-weight:800;font-size:11.5px;color:#fff}
+.grp-games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px}
+.grp-game-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.grp-game-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.grp-game-title{font-size:14px;font-weight:800;color:#fff}
+.grp-game-en{font-size:11.5px;opacity:.75}
+.grp-toggle-btn{background:#2cc78c!important;color:#0b241b!important;border:none!important;border-radius:999px!important;padding:5px 12px!important;font-size:12px!important;font-weight:800!important;margin:0!important;cursor:pointer;flex-shrink:0}
+.grp-toggle-btn.off{background:#535b6d!important;color:#dbe0ea!important}
+
 </style>
 </head>
 <body>
@@ -282,6 +376,7 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
     <div class="logo">🪐 Bé <b>Galaxy</b></div>
     <div style="display:flex;gap:12px;align-items:center">
       <div class="pill">⭐ <span id="starTotal">0</span></div>
+      <button class="round" id="bgBtn" aria-label="background" title="Đổi màu nền">🎨</button>
       <button class="round" id="viewBtn" aria-label="layout" title="Chuyển giao diện Điện thoại / iPad-PC">📱</button>
       <button class="round" id="calBtn" aria-label="calendar">📅</button>
       <button class="round" id="muteBtn" aria-label="sound">🔊</button>
@@ -292,6 +387,7 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
     <div>
       <h1>Hello!<span>Listen · Play · Learn!</span></h1>
       <button class="lvl-badge" id="lvlBadge" title="Chạm để đổi độ khó nhanh">🚀 Level 2 · Nâng cao</button>
+      <button type="button" class="quick-btn" id="quickStartBtn" title="Tự dẫn dắt 1 lượt học + 1 trò chơi ngắn gọn">⚡ Học nhanh 5 phút</button>
     </div>
     <div class="bear" id="heroBear">🐻</div>
   </div>
@@ -305,6 +401,7 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
     <div class="title" id="learnTitle"></div>
     <div class="pill">⭐ <span class="starCopy">0</span></div>
   </div>
+  <div class="guide-bar" id="learnGuideBar"><span class="g-short"></span><button type="button" class="guide-q-btn" aria-label="Hướng dẫn chi tiết">?</button></div>
   <div class="cards" id="learnCards"></div>
   <button class="bigbtn" id="playBtn">▶ Play!</button>
 </section>
@@ -316,6 +413,7 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
     <div class="prog" id="prog"></div>
     <div class="pill">⭐ <span class="starCopy">0</span></div>
   </div>
+  <div class="guide-bar" id="quizGuideBar"><span class="g-short"></span><button type="button" class="guide-q-btn" aria-label="Hướng dẫn chi tiết">?</button></div>
   <div class="prompt">
     <button class="round" id="repeat" aria-label="repeat">🔊</button>
     <div class="bubble" id="promptText"></div>
@@ -330,6 +428,7 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
     <div class="prog" id="gProg"></div>
     <div class="pill">⭐ <span class="starCopy">0</span></div>
   </div>
+  <div class="guide-bar" id="gameGuideBar"><span class="g-short"></span><button type="button" class="guide-q-btn" aria-label="Hướng dẫn chi tiết">?</button></div>
   <div id="gArea"></div>
 </section>
 
@@ -406,7 +505,7 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
       </div>
     </div>
 
-    <div class="panel"><h3>📱 Giao diện hiển thị (Mobile / Desktop)</h3>
+    <div class="panel"><h3>📱 Giao diện &amp; Màu nền</h3>
       <div class="row">Chế độ bố cục:
         <select id="sUiMode">
           <option value="auto">Tự động theo kích thước màn hình</option>
@@ -414,7 +513,23 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
           <option value="desktop">🖥️ Chế độ iPad / Máy tính (Rộng rãi)</option>
         </select>
       </div>
-      <div class="tip">Bạn cũng có thể chạm nhanh nút 📱/🖥️ ở góc trên màn hình chính để đổi ngay.</div>
+      <div class="row">Màu nền ứng dụng:
+        <select id="sBgTheme">
+          <option value="purple">🔮 Galaxy tím (Mặc định)</option>
+          <option value="ocean">🌊 Đại dương xanh</option>
+          <option value="forest">🌿 Rừng xanh ngọc</option>
+          <option value="sunset">🌅 Hoàng hôn đỏ cam</option>
+          <option value="midnight">🌌 Đêm sao xanh đậm</option>
+          <option value="berry">🍓 Mận hồng ngọt</option>
+          <option value="emerald">🍀 Lục bảo tươi</option>
+          <option value="amber">☀️ Hổ phách vàng ấm</option>
+          <option value="teal">🌀 Xanh mòng két</option>
+          <option value="indigo">🌠 Chàm vũ trụ</option>
+          <option value="coral">🪸 San hô cam hồng</option>
+          <option value="slate">🌑 Than chì hiện đại</option>
+        </select>
+      </div>
+      <div class="tip">Bạn cũng có thể chạm nhanh nút 📱/🖥️ ở góc trên màn hình chính để đổi bố cục ngay.</div>
     </div>
 
     <div class="panel"><h3>🖼️ Hiển thị Ảnh thật hay Minh họa theo chủ đề</h3>
@@ -458,8 +573,17 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
       <div class="tip" id="voiceInfo"></div>
     </div>
 
-    <div class="panel"><h3>Dữ liệu</h3>
-      <button class="danger" id="pReset">Xóa tiến độ &amp; lịch học</button>
+    <div class="panel"><h3>Dữ liệu &amp; Đồng bộ</h3>
+      <div class="tip">Xuất mã nén gọn từ máy này rồi dán sang máy khác để đồng bộ tiến độ và cài đặt.</div>
+      <div style="margin-top:8px">
+        <button type="button" id="pExport">📤 Xuất mã dữ liệu</button>
+        <button type="button" id="pImport">📥 Nhập mã dữ liệu</button>
+      </div>
+      <textarea id="pSyncBox" rows="3" placeholder="Mã JSON xuất ra sẽ hiện ở đây, hoặc dán mã từ máy khác vào rồi bấm Nhập mã dữ liệu..." style="width:100%;border-radius:14px;padding:10px;border:none;font-size:14px;font-family:monospace;background:rgba(0,0,0,.25);color:#fff;margin-top:8px;-webkit-user-select:auto;user-select:auto"></textarea>
+      <div class="tip" id="pSyncMsg" style="margin-top:6px"></div>
+      <div style="margin-top:12px">
+        <button type="button" class="danger" id="pReset">Xóa tiến độ &amp; lịch học</button>
+      </div>
       <div class="tip" style="margin-top:8px">Mẹo: vào Cài đặt iPad → Trợ năng → Truy cập được hướng dẫn (Guided Access) để khóa bé trong app này.</div>
     </div>
   </div>
@@ -471,6 +595,14 @@ body.ui-mobile .gear{width:46px;height:46px;font-size:20px;left:10px;bottom:10px
     <div class="tip">Chọn mức phù hợp với bé. Mức càng cao: nhiều lựa chọn hơn, bóng bay nhanh hơn, nhiều từ mới hơn mỗi ngày.</div>
     <div class="lvl-grid" id="lvlList"></div>
     <div style="text-align:center"><button class="modal-close" id="lvlClose">Đóng</button></div>
+  </div>
+</div>
+
+<div class="guide-modal" id="guideModal">
+  <div class="guide-card">
+    <h3 id="guideModalTitle">Hướng dẫn</h3>
+    <ul id="guideModalList"></ul>
+    <button type="button" class="guide-close" id="guideModalClose">Đóng</button>
   </div>
 </div>
 
@@ -543,6 +675,8 @@ const THEMES = [
    items:[['run','🏃','Chạy'],['walk','🚶','Đi bộ'],['jump','🤸','Nhảy'],['eat','🍽️','Ăn'],['drink','🥤','Uống'],['sleep','😴','Ngủ'],['sit','🪑','Ngồi'],['stand','🧍','Đứng'],['clap','👏','Vỗ tay'],['dance','💃','Nhảy múa'],['wash','🧼','Rửa'],['play','🧸','Chơi']]},
   {id:'feelings',name:'Feelings',vi:'Cảm xúc',em:'😊',color:'linear-gradient(160deg,#ffb36b,#ed6a8b)',type:'emoji',
    items:[['happy','😄','Vui'],['sad','😢','Buồn'],['angry','😠','Giận'],['sleepy','🥱','Buồn ngủ'],['scared','😨','Sợ'],['excited','🤩','Hào hứng']]},
+  {id:'opposites',name:'Opposites',vi:'Từ đối lập',em:'⚖️',color:'linear-gradient(160deg,#64dfdf,#4ea8de)',type:'emoji',
+   items:[['big','🐘','Lớn / To'],['small','🐭','Nhỏ / Bé'],['hot','☀️','Nóng'],['cold','🧊','Lạnh'],['fast','🐆','Nhanh'],['slow','🐢','Chậm'],['up','⬆️','Lên trên'],['down','⬇️','Xuống dưới']]},
   {id:'family',name:'Family',vi:'Gia đình',em:'👨‍👩‍👧',color:'linear-gradient(160deg,#83c8ff,#5576d9)',type:'emoji',
    items:[['mother','👩','Mẹ'],['father','👨','Bố'],['baby','👶','Em bé'],['grandma','👵','Bà'],['grandpa','👴','Ông'],['sister','👧','Chị/em gái'],['brother','👦','Anh/em trai']]}
 ];
@@ -555,7 +689,11 @@ const GAMES=[
   {id:'g_shadow',name:'Shadows',vi:'Đoán bóng',em:'🌑',color:'linear-gradient(160deg,#9aa8c7,#4a5578)',start:()=>gShadow()},
   {id:'g_count',name:'Count objects',vi:'Đếm đồ vật',em:'🔟',color:'linear-gradient(160deg,#ffd86f,#f59e0b)',start:()=>gCount()},
   {id:'g_listen',name:'Listen & Do',vi:'Nghe và làm theo',em:'👂',color:'linear-gradient(160deg,#8bd3ff,#5576d9)',start:()=>gListenDo()},
-  {id:'g_pen',name:'Trace & Connect',vi:'Tô & Nối (Bút / Tay)',em:'✏️',color:'linear-gradient(160deg,#f6d365,#fda085)',start:()=>gPenTrace()}
+  {id:'g_echo',name:'Listen & Repeat',vi:'Nghe và lặp lại',em:'🎤',color:'linear-gradient(160deg,#a18cd1,#fbc2eb)',start:()=>gListenRepeat()},
+  {id:'g_pen',name:'Trace & Connect',vi:'Tô & Nối (Bút / Tay)',em:'✏️',color:'linear-gradient(160deg,#f6d365,#fda085)',start:()=>gPenTrace()},
+  {id:'g_odd',name:'Odd One Out',vi:'Tìm hình khác loại',em:'🧐',color:'linear-gradient(160deg,#43e97b,#38f9d7)',start:()=>gOddOneOut()},
+  {id:'g_box',name:'Mystery Box',vi:'Mở hộp bí mật',em:'🎁',color:'linear-gradient(160deg,#fa709a,#fee140)',start:()=>gMysteryBox()},
+  {id:'g_match',name:'Match Word',vi:'Ghép chữ với hình',em:'🔤',color:'linear-gradient(160deg,#30cfd0,#330867)',start:()=>gMatchWord()}
 ];
 
 /* ---------- STORAGE & STATE ---------- */
@@ -581,7 +719,7 @@ const customFrom=p=>({choices:p.choices,countMax:p.countMax,bal:p.bal,dur:p.dur,
 
 // Mặc định nhẹ: ưu tiên nghe hiểu, ôn tập và học ít từ mới mỗi ngày.
 const DEF={stars:0,games:0,muted:false,by:{},voice:'',rate:0.82,
-  uiMode:'auto',photoThemes:{},
+  uiMode:'auto',bgTheme:'purple',photoThemes:{},
   level:4,mode:'daily',perDay:4,newPerDay:3,rounds:5,off:{},
   prog:{},
   log:{},
@@ -749,6 +887,36 @@ function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
   $('#gear').style.display=(id==='quiz'||id==='game')?'none':'block';
 }
+const BG_THEMES={
+  purple:{label:'Galaxy tím',em:'🔮',bg1:'#1d0f5c',bg2:'#4b2bb5',pri:'#7c4dff',glow:'#5b3bd0',edge:'#0d0638'},
+  ocean:{label:'Đại dương xanh',em:'🌊',bg1:'#072b4a',bg2:'#0f4c81',pri:'#1e90ff',glow:'#146ca4',edge:'#031526'},
+  forest:{label:'Rừng xanh ngọc',em:'🌿',bg1:'#093628',bg2:'#0f6347',pri:'#20bf8a',glow:'#168761',edge:'#041b14'},
+  sunset:{label:'Hoàng hôn đỏ cam',em:'🌅',bg1:'#4a1525',bg2:'#8c273b',pri:'#ff6b6b',glow:'#b83b4a',edge:'#240812'},
+  midnight:{label:'Đêm sao xanh đậm',em:'🌌',bg1:'#0d1326',bg2:'#1b284d',pri:'#4d7cff',glow:'#243566',edge:'#050812'},
+  berry:{label:'Mận hồng ngọt',em:'🍓',bg1:'#3b1042',bg2:'#6a1d5e',pri:'#d946a6',glow:'#8e2a78',edge:'#1c0621'},
+  emerald:{label:'Lục bảo tươi',em:'🍀',bg1:'#073b2c',bg2:'#107556',pri:'#10b981',glow:'#15996e',edge:'#031c15'},
+  amber:{label:'Hổ phách vàng ấm',em:'☀️',bg1:'#422006',bg2:'#854d0e',pri:'#f59e0b',glow:'#b45309',edge:'#1f0e02'},
+  teal:{label:'Xanh mòng két',em:'🌀',bg1:'#06323a',bg2:'#0e6573',pri:'#14b8a6',glow:'#12899c',edge:'#02181c'},
+  indigo:{label:'Chàm vũ trụ',em:'🌠',bg1:'#17154d',bg2:'#312e81',pri:'#6366f1',glow:'#4338ca',edge:'#090826'},
+  coral:{label:'San hô cam hồng',em:'🪸',bg1:'#471718',bg2:'#8f2d2f',pri:'#fb7185',glow:'#be3c40',edge:'#21090a'},
+  slate:{label:'Than chì hiện đại',em:'🌑',bg1:'#141821',bg2:'#283042',pri:'#64748b',glow:'#3b465e',edge:'#090b10'}
+};
+const BG_THEME_KEYS=Object.keys(BG_THEMES);
+function applyBgTheme(){
+  const key=BG_THEMES[state.bgTheme]?state.bgTheme:'purple';
+  const t=BG_THEMES[key];
+  const r=document.documentElement.style;
+  r.setProperty('--bg1',t.bg1);
+  r.setProperty('--bg2',t.bg2);
+  r.setProperty('--pri',t.pri);
+  r.setProperty('--bg-glow',t.glow);
+  r.setProperty('--bg-edge',t.edge);
+  const bb=$('#bgBtn');
+  if(bb){
+    bb.textContent=t.em;
+    bb.title=`Màu nền: ${t.label} · Chạm để đổi màu khác`;
+  }
+}
 function applyUiMode(){
   const mode=state.uiMode||'auto';
   const isMob=mode==='mobile'||(mode==='auto'&&window.innerWidth<=640);
@@ -765,8 +933,39 @@ function refreshStars(){
   document.querySelectorAll('.starCopy').forEach(e=>e.textContent=state.stars);
   $('#muteBtn').textContent=state.muted?'🔇':'🔊';
   $('#lvlBadge').textContent=lvlLabel();
+  applyBgTheme();
   applyUiMode();
 }
+/* ---------- ẢNH RIÊNG DO PHỤ HUYNH TẢI LÊN (LƯU CỤC BỘ TRÊN MÁY) ---------- */
+let CUSTOM_PHOTOS={};
+try{CUSTOM_PHOTOS=JSON.parse(localStorage.getItem('begalaxy_custom_photos_v1')||'{}');}catch(e){}
+function saveCustomPhotos(){
+  try{localStorage.setItem('begalaxy_custom_photos_v1',JSON.stringify(CUSTOM_PHOTOS));return true;}
+  catch(e){alert('Bộ nhớ trình duyệt đã đầy! Hãy xóa bớt ảnh cũ hoặc giảm số lượng ảnh tải lên.');return false;}
+}
+const getCustomPhoto=(tid,w)=>CUSTOM_PHOTOS[tid+':'+w]||null;
+const countCustomPhotos=tid=>Object.keys(CUSTOM_PHOTOS).filter(k=>k.startsWith(tid+':')).length;
+function resizeImageFile(file,maxSize=480,quality=0.8){
+  return new Promise((res,rej)=>{
+    const reader=new FileReader();
+    reader.onerror=rej;
+    reader.onload=ev=>{
+      const img=new Image();
+      img.onerror=rej;
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>h&&w>maxSize){h=Math.round(h*maxSize/w);w=maxSize;}
+        else if(h>maxSize){w=Math.round(w*maxSize/h);h=maxSize;}
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        res(cv.toDataURL('image/jpeg',quality));
+      };
+      img.src=ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+let openCustTheme=null;
 const PHOTO_ELIGIBLE=['animals','fruits','body','vehicles','toys','food','clothes','actions','feelings','family'];
 const isPhotoTheme=tid=>!!(state.photoThemes&&state.photoThemes[tid]);
 const photoSrc=(tid,w)=>`photos/${tid}/${w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.jpg`;
@@ -886,6 +1085,8 @@ function photoImgHTML(tid,w,emoji,fallbackTag='div',fallbackCls='em'){
 }
 function cardVisual(theme,item){
   const [w,v]=item;
+  const cp=getCustomPhoto(theme.id,w);
+  if(cp)return `<img class="real-photo" src="${cp}" alt="${w.replace(/"/g,'&quot;')}">`;
   if(theme.type==='emoji'){
     if(isPhotoTheme(theme.id))return photoImgHTML(theme.id,w,v,'div','em');
     return `<div class="em">${v}</div>`;
@@ -901,11 +1102,15 @@ function cardHTML(theme,item){
 }
 function itemVisualHTML(it){
   // it = [word, val, themeId, vi]
+  const cp=getCustomPhoto(it[2],it[0]);
+  if(cp) return `<img class="real-photo" src="${cp}" alt="${it[0].replace(/"/g,'&quot;')}">`;
   if(it[2]==='shapes') return SHAPES_SVG[it[1]]||it[1];
   if(isPhotoTheme(it[2])) return photoImgHTML(it[2],it[0],it[1],'span','');
   return `<span>${it[1]}</span>`;
 }
 const glyph=(t,it)=>{
+  const cp=getCustomPhoto(t.id,it[0]);
+  if(cp)return `<img class="real-photo" src="${cp}" alt="${it[0].replace(/"/g,'&quot;')}">`;
   if(t.type==='color')return `<span class="mini" style="background:${it[1]}"></span>`;
   if(t.type==='shape')return SHAPES_SVG[it[1]]||'';
   if(t.type==='number')return `<b>${it[1]}</b>`;
@@ -951,6 +1156,160 @@ function showAnswerSpotlight(innerHtml, onDone, autoMs=2400){
   ov.querySelector('.spot-next').onclick=()=>{sfx.tap();done();};
   ov.querySelector('.spot-card').onclick=()=>{sfx.tap();};
 }
+
+
+/* ---------- HƯỚNG DẪN NGẮN & CHI TIẾT ---------- */
+const APP_GUIDES = {
+  learn: {
+    title: '📖 Học từ vựng',
+    short: 'Chạm vào thẻ để xem hình và nghe đọc',
+    details: [
+      'Chạm vào từng thẻ để nghe phát âm tiếng Anh.',
+      'Chạm lại nhiều lần để nghe kỹ hơn.',
+      'Thẻ có nhãn NEW là từ mới hôm nay.',
+      'Bấm nút Play ở dưới để vào phần luyện tập.'
+    ]
+  },
+  quiz: {
+    title: '❓ Chọn đáp án',
+    short: 'Nghe câu hỏi rồi chạm vào đúng hình',
+    details: [
+      'Bấm nút loa để nghe lại câu hỏi.',
+      'Chạm vào thẻ hình đúng với từ vừa nghe.',
+      'Chọn sai có thể nghe lại và chọn lại.'
+    ]
+  },
+  g_balloon: {
+    title: '🎈 Bắn bóng bay',
+    short: 'Nghe tên rồi chạm làm nổ đúng bóng bay',
+    details: [
+      'Xem hoặc nghe tên hình cần tìm ở thanh trên.',
+      'Chạm vào quả bóng bay có hình tương ứng để làm nổ.',
+      'Bấm nút loa để nghe lại từ cần tìm.'
+    ]
+  },
+  g_memory: {
+    title: '🃏 Lật hình',
+    short: 'Chạm vào thẻ để lật và tìm 2 hình giống nhau',
+    details: [
+      'Mỗi lượt chạm để lật 2 thẻ bất kỳ.',
+      '2 hình giống nhau sẽ giữ nguyên trạng thái mở.',
+      '2 hình khác nhau sẽ tự úp lại để thử lượt khác.',
+      'Tìm hết các cặp giống nhau để qua màn.'
+    ]
+  },
+  g_shadow: {
+    title: '🌑 Đoán bóng',
+    short: 'Nhìn bóng đen rồi chọn hình đúng bên dưới',
+    details: [
+      'Quan sát hình bóng đen ở giữa màn hình.',
+      'Chọn thẻ hình bên dưới khớp với bóng đen đó.',
+      'Chọn đúng thì hình thật sẽ hiện ra.'
+    ]
+  },
+  g_count: {
+    title: '🔟 Đếm đồ vật',
+    short: 'Đếm số hình rồi chọn con số đúng',
+    details: [
+      'Đếm lần lượt từng đồ vật xuất hiện trên màn hình.',
+      'Chạm vào ô số tương ứng bên dưới.',
+      'Chọn sai có thể đếm lại và chọn lại.'
+    ]
+  },
+  g_listen: {
+    title: '👂 Nghe và làm theo',
+    short: 'Nghe lệnh rồi làm động tác cùng bé',
+    details: [
+      'Bấm nút loa để nghe câu lệnh tiếng Anh.',
+      'Bố mẹ làm mẫu và cho bé thực hiện động tác thật.',
+      'Làm xong bấm nút I did it để qua câu tiếp theo.'
+    ]
+  },
+  g_echo: {
+    title: '🎤 Nghe và lặp lại',
+    short: 'Nghe từ mẫu rồi đọc to theo',
+    details: [
+      'Bấm Nghe lại để nghe phát âm rõ ràng.',
+      'Cho bé nhìn hình và nhắc lại từ tiếng Anh.',
+      'Đọc xong bấm nút Đã đọc để qua từ tiếp theo.'
+    ]
+  },
+  g_pen_menu: {
+    title: '✏️ Bút & Ngón tay',
+    short: 'Chọn một chủ đề tô nét hoặc nối cặp bên dưới',
+    details: [
+      'Có các mục: Tô số, Tô chữ cái, Tô hình học, Tô dấu câu và Nối cặp.',
+      'Dùng ngón tay hoặc bút cảm ứng để thao tác trực tiếp trên màn hình.'
+    ]
+  },
+  g_pen_trace: {
+    title: '✏️ Tô theo nét mờ',
+    short: 'Tô theo nét đứt bằng ngón tay hoặc bút rồi bấm Xong rồi',
+    details: [
+      'Chọn màu bút ở thanh công cụ phía trên.',
+      'Dùng ngón tay hoặc bút tô theo đường nét đứt.',
+      'Bấm Xóa nét nếu muốn tô lại từ đầu.',
+      'Tô xong bấm nút Xong rồi để sang hình khác.'
+    ]
+  },
+  g_pen_connect: {
+    title: '🔗 Nối cặp tương ứng',
+    short: 'Kéo đường nối 2 hình giống nhau từ cột trái sang phải',
+    details: [
+      'Chạm giữ một hình ở cột bên trái.',
+      'Kéo ngón tay hoặc bút sang hình khớp với nó ở cột bên phải.',
+      'Nối đúng đường kẻ sẽ chuyển sang màu xanh.'
+    ]
+  },
+  g_odd: {
+    title: '🧐 Tìm hình khác loại',
+    short: 'Tìm và chạm vào 1 hình không cùng nhóm với các hình còn lại',
+    details: [
+      'Quan sát tất cả các thẻ hình trên màn hình.',
+      'Tìm ra hình thuộc nhóm khác với những hình còn lại.',
+      'Chạm vào hình đó để trả lời.'
+    ]
+  },
+  g_box: {
+    title: '🎁 Mở hộp bí mật',
+    short: 'Chạm mở từng hộp quà để tìm đúng hình',
+    details: [
+      'Xem hoặc nghe tên hình cần tìm ở thanh trên.',
+      'Chạm vào các hộp quà để mở xem bên trong có gì.',
+      'Mở đúng hộp có hình cần tìm để qua màn.'
+    ]
+  },
+  g_match: {
+    title: '🔤 Ghép chữ với hình',
+    short: 'Nhìn từ tiếng Anh rồi chọn đúng hình minh họa',
+    details: [
+      'Đọc từ tiếng Anh và chữ cái bắt đầu hiển thị ở giữa.',
+      'Bấm nút loa nếu cần nghe lại phát âm.',
+      'Chạm vào thẻ hình đúng với từ đó bên dưới.'
+    ]
+  }
+};
+
+function setGuide(barId, key) {
+  const bar = document.getElementById(barId);
+  const g = APP_GUIDES[key];
+  if (!bar || !g) return;
+  bar.querySelector('.g-short').textContent = g.short;
+  const btn = bar.querySelector('.guide-q-btn');
+  btn.onclick = () => {
+    sfx.tap();
+    document.getElementById('guideModalTitle').textContent = g.title;
+    document.getElementById('guideModalList').innerHTML = g.details.map(t => `<li>${t}</li>`).join('');
+    document.getElementById('guideModal').classList.add('on');
+  };
+}
+function closeGuideModal() {
+  document.getElementById('guideModal').classList.remove('on');
+}
+document.getElementById('guideModalClose').onclick = closeGuideModal;
+document.getElementById('guideModal').addEventListener('click', e => {
+  if (e.target.id === 'guideModal') closeGuideModal();
+});
 
 /* ---------- STARFIELD ---------- */
 (()=>{const bg=$('#stars-bg');
@@ -1004,6 +1363,13 @@ $('#heroBear').addEventListener('click',()=>{sfx.ok();say('Hello! Are you ready 
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{sfx.tap();show(b.dataset.go);if(b.dataset.go==='home')refreshStars();}));
 $('#muteBtn').onclick=()=>{state.muted=!state.muted;save();refreshStars();if(!state.muted)sfx.tap();};
 $('#calBtn').onclick=()=>{sfx.tap();openCal();};
+$('#bgBtn').onclick=()=>{
+  sfx.tap();
+  const curKey=BG_THEMES[state.bgTheme]?state.bgTheme:'purple';
+  const idx=BG_THEME_KEYS.indexOf(curKey);
+  state.bgTheme=BG_THEME_KEYS[(idx+1)%BG_THEME_KEYS.length];
+  save();applyBgTheme();
+};
 $('#viewBtn').onclick=()=>{
   sfx.tap();
   const isMob=document.body.classList.contains('ui-mobile');
@@ -1034,7 +1400,8 @@ function openLearn(id){
   const photoOn=isPhotoTheme(cur.id);
   const lc=$('#learnCards');
   applyCardGrid(lc, curItems.length);
-  lc.innerHTML=curItems.map((it,i)=>`<button class="card ${photoOn?'has-photo':''} ${it[3]?'has-sub':''}" data-i="${i}">${fresh.includes(it[0])?'<span class="new">✨ NEW</span>':''}${cardHTML(cur,it)}</button>`).join('');
+  lc.innerHTML=curItems.map((it,i)=>`<button class="card ${(photoOn||getCustomPhoto(cur.id,it[0]))?'has-photo':''} ${it[3]?'has-sub':''}" data-i="${i}">${fresh.includes(it[0])?'<span class="new">✨ NEW</span>':''}${cardHTML(cur,it)}</button>`).join('');
+  setGuide('learnGuideBar','learn');
   show('learn');say(cur.name);
 }
 $('#learnCards').addEventListener('click',e=>{
@@ -1096,6 +1463,7 @@ function startQuiz(){
   againFn=startQuiz;
   q={n:0,target:null,locked:false,ok:0,pool:shuffle(curItems),speech:''};
   $('#prog').innerHTML='<i></i>'.repeat(state.rounds);
+  setGuide('quizGuideBar','quiz');
   show('quiz');nextRound();
 }
 function nextRound(){
@@ -1115,7 +1483,7 @@ function nextRound(){
   const photoOn=isPhotoTheme(cur.id);
   const qc=$('#quizCards');
   applyCardGrid(qc, choices.length);
-  qc.innerHTML=choices.map(it=>`<button class="card ${photoOn?'has-photo':''}" data-w="${it[0]}">${cardVisual(cur,it)}</button>`).join('');
+  qc.innerHTML=choices.map(it=>`<button class="card ${(photoOn||getCustomPhoto(cur.id,it[0]))?'has-photo':''}" data-w="${it[0]}">${cardVisual(cur,it)}</button>`).join('');
   setTimeout(()=>say(pr.speech),250);
 }
 $('#repeat').onclick=()=>say(q.speech);
@@ -1148,6 +1516,7 @@ function gOpen(game,rounds){
   gClear();gOn=true;curGame=game;againFn=()=>game.start();
   $('#gProg').innerHTML='<i></i>'.repeat(rounds);
   $('#gArea').innerHTML='';
+  if(game && APP_GUIDES[game.id]) setGuide('gameGuideBar', game.id);
   show('game');
 }
 function gDot(i){const d=$('#gProg').children[i];if(d)d.classList.add('done');}
@@ -1402,6 +1771,7 @@ function gPenTrace(){
     if(cleanup){cleanup();cleanup=null;}
     gClear();gOn=true;curGame=GAMES[5];againFn=()=>gPenTrace();
     $('#gProg').innerHTML='<div style="font-size:22px;font-weight:900">✏️ Bút &amp; Ngón tay</div>';
+    setGuide('gameGuideBar','g_pen_menu');
     $('#gArea').innerHTML=`
       <div class="prompt"><button class="round" id="penMenuRep">🔊</button><div class="bubble">Choose a pen activity!</div></div>
       <div class="pen-cats">
@@ -1473,6 +1843,20 @@ function gPenTrace(){
       subVi=`Chữ ${ch} in hoa & ${ch.toLowerCase()} thường`;
       spoken=`Trace letter ${ch}!`;
       tid='letters';wordKey=ch;
+      const ph=PHONICS_MAP[ch]||['',''];
+      setTimeout(()=>{
+        const box=$('#gArea .pen-wrap');
+        if(box&&!$('#phonicsBar')){
+          const bar=document.createElement('div');
+          bar.id='phonicsBar';
+          bar.className='phonics-bar';
+          bar.innerHTML=`<span>Letter <b>${ch}</b> · Sound <b>${ph[0]}</b></span>
+            <button type="button" class="phonics-btn" id="btnPhSound">🔊 Âm chữ &amp; từ (${ph[1]})</button>`;
+          const catBar=box.querySelector('.pen-bar');
+          if(catBar)catBar.after(bar);
+          $('#btnPhSound').onclick=()=>say(`Letter ${ch}. Sound ${ch}. ${ph[1]}.`);
+        }
+      },0);
       drawGuide=(ctx,w,h)=>{
         ctx.save();
         const fs=Math.min(w*0.36,h*0.66);
@@ -1529,6 +1913,7 @@ function gPenTrace(){
       };
     }
 
+    setGuide('gameGuideBar','g_pen_trace');
     $('#gArea').innerHTML=`<div class="pen-wrap">
       <div class="prompt">
         <button class="round" id="gRep">🔊</button>
@@ -1625,6 +2010,7 @@ function gPenTrace(){
     const leftItems=picks.map((it,idx)=>({idx,it}));
     const rightItems=shuffle(picks.map((it,idx)=>({idx,it})));
 
+    setGuide('gameGuideBar','g_pen_connect');
     $('#gArea').innerHTML=`<div class="pen-wrap">
       <div class="prompt"><button class="round" id="gRep">🔊</button><div class="bubble">Connect the matching pairs!</div></div>
       <div class="pen-bar">
@@ -1748,6 +2134,205 @@ function gPenTrace(){
 }
 
 
+/* ---------- PHONICS HELPER FOR TRACE LETTERS ---------- */
+const PHONICS_MAP = {
+  A:['/æ/','apple'], B:['/b/','ball'], C:['/k/','cat'], D:['/d/','dog'], E:['/ɛ/','egg'],
+  F:['/f/','fish'], G:['/g/','goat'], H:['/h/','hat'], I:['/ɪ/','igloo'], J:['/dʒ/','jump'],
+  K:['/k/','kite'], L:['/l/','lion'], M:['/m/','moon'], N:['/n/','nose'], O:['/ɒ/','octopus'],
+  P:['/p/','pig'], Q:['/kw/','queen'], R:['/r/','rabbit'], S:['/s/','sun'], T:['/t/','tiger'],
+  U:['/ʌ/','umbrella'], V:['/v/','van'], W:['/w/','water'], X:['/ks/','box'], Y:['/j/','yellow'], Z:['/z/','zebra']
+};
+
+/* ---------- NGHE VÀ LẶP LẠI (LISTEN & REPEAT) ---------- */
+function gListenRepeat(){
+  const pool = shuffle(gamePool()).slice(0, state.rounds);
+  gOpen(GAMES.find(g=>g.id==='g_echo')||GAMES[4], pool.length);
+  let n=0, ok=0;
+  function next(){
+    if(!gOn)return;
+    if(n>=pool.length)return gFinish(ok);
+    const it=pool[n];
+    const [w,em,tid,vi]=it;
+    $('#gArea').innerHTML=`
+      <div class="prompt">
+        <button class="round" id="echoRep">🔊</button>
+        <div class="bubble">Listen and say it out loud!</div>
+      </div>
+      <div class="echo-stage">
+        <div class="echo-big">${itemVisualHTML(it)}</div>
+        <div class="echo-word">${w}</div>
+        ${vi?`<div class="echo-vi">${vi}</div>`:''}
+        <div class="tip">Bé nghe mẫu rồi cùng bố mẹ đọc to nhé!</div>
+        <div class="echo-bar">
+          <button type="button" class="echo-listen" id="echoAgain">🔊 Nghe lại</button>
+          <button type="button" class="echo-done" id="echoSaid">🎤 Đã đọc! ⭐</button>
+        </div>
+      </div>`;
+    const speakWord=()=>say(w);
+    $('#echoRep').onclick=speakWord;
+    $('#echoAgain').onclick=speakWord;
+    $('#echoSaid').onclick=()=>{
+      touch(tid,w,true);award();gDot(n);ok++;sfx.ok();confetti(12);
+      say(PRAISE[Math.random()*PRAISE.length|0]+' '+w);
+      n++;
+      gLater(()=>{if(n>=pool.length)gFinish(ok);else next();},900);
+    };
+    gLater(speakWord,250);
+  }
+  next();
+}
+
+
+/* 8) Tìm hình khác loại (Odd One Out) */
+function gOddOneOut(){
+  const R=state.rounds;
+  const gObj=GAMES.find(g=>g.id==='g_odd')||GAMES[0];
+  gOpen(gObj,R);
+  const eligible=enabledThemes().filter(t=>t.type==='emoji'||t.type==='shape');
+  const poolThemes=eligible.length>=2?eligible:THEMES.filter(t=>t.type==='emoji'||t.type==='shape');
+  let n=0,ok=0,locked=false,target=null;
+  const oddVisual = it => {
+    const cp = getCustomPhoto(it[2], it[0]);
+    if (cp) return `<img class="real-photo" src="${cp}" alt="${it[0].replace(/"/g,'&quot;')}">`;
+    if (it[2] === 'shapes') return `<div class="shape-box">${SHAPES_SVG[it[1]]||''}</div>`;
+    if (isPhotoTheme(it[2])) return photoImgHTML(it[2], it[0], it[1], 'div', 'em');
+    return `<div class="em">${it[1]}</div>`;
+  };
+  function next(){
+    if(!gOn)return;
+    if(n>=R)return gFinish(ok);
+    locked=false;
+    const tPair=shuffle(poolThemes).slice(0,2);
+    const sameTheme=tPair[0], oddTheme=tPair[1];
+    const numChoices=Math.min(4,Math.max(3,P().choices));
+    const sameItems=shuffle(sameTheme.items).slice(0,numChoices-1);
+    const oddItem=shuffle(oddTheme.items)[0];
+    target=oddItem;
+    const choices=shuffle([...sameItems,oddItem]);
+    $('#gArea').innerHTML=`<div class="prompt"><button class="round" id="gRep">🔊</button><div class="bubble">Which one is different?</div></div>
+      <div class="cards" id="oddCards">${choices.map(it=>`<button class="card ${(isPhotoTheme(it[2])||getCustomPhoto(it[2],it[0]))?'has-photo':''}" data-w="${it[0]}" data-tid="${it[2]}">${oddVisual(it)}</button>`).join('')}</div>`;
+    applyCardGrid($('#oddCards'),choices.length);
+    $('#gRep').onclick=()=>say('Which one is different?');
+    gLater(()=>say('Which one is different?'),250);
+    $('#oddCards').onclick=e=>{
+      const b=e.target.closest('.card');if(!b||locked)return;
+      if(b.dataset.w===target[0]&&b.dataset.tid===target[2]){
+        locked=true;b.classList.add('right');sfx.ok();confetti(16);coach();
+        touch(target[2],target[0],true);gStar(n);ok++;n++;
+        gLater(()=>say(PRAISE[Math.random()*PRAISE.length|0]+' '+target[0]+' is different!'),300);
+        const tTheme=THEMES.find(x=>x.id===target[2])||{type:target[2]==='shapes'?'shape':'emoji'};
+        showAnswerSpotlight(cardHTML(tTheme,target),()=>{if(gOn)next();},2300);
+      }else{
+        b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
+        sfx.no();say('Try again! Find the different one.');
+      }
+    };
+  }
+  next();
+}
+
+/* 9) Mở hộp bí mật (Mystery Box / Peekaboo) */
+function gMysteryBox(){
+  const pool=shuffle(gamePool());
+  const R=state.rounds;
+  const gObj=GAMES.find(g=>g.id==='g_box')||GAMES[0];
+  gOpen(gObj,R);
+  let n=0,ok=0,locked=false,target=null;
+  function next(){
+    if(!gOn)return;
+    if(n>=R)return gFinish(ok);
+    locked=false;
+    target=pool[n%pool.length];
+    const numBoxes=Math.min(6,Math.max(3,P().choices));
+    const others=shuffle(pool.filter(i=>i!==target)).slice(0,numBoxes-1);
+    const items=shuffle([target,...others]);
+    const cols=numBoxes<=3?3:(numBoxes<=4?2:3);
+    $('#gArea').innerHTML=`<div class="prompt"><button class="round" id="gRep">🔊</button><div class="bubble">Open the boxes! Find the ${target[0]}!</div></div>
+      <div class="mbox-grid" style="grid-template-columns:repeat(${cols},minmax(0,180px))">
+        ${items.map((it,idx)=>`<button class="mbox" data-idx="${idx}" data-w="${it[0]}" aria-label="box"><span class="m-lid">🎁</span></button>`).join('')}
+      </div>`;
+    const spoken=`Where is the ${target[0]}? Open a box!`;
+    $('#gRep').onclick=()=>say(spoken);
+    gLater(()=>say(spoken),250);
+    $('#gArea .mbox-grid').onclick=e=>{
+      const b=e.target.closest('.mbox');if(!b||locked||b.classList.contains('opened'))return;
+      const it=items[+b.dataset.idx];
+      b.classList.add('opened');
+      b.innerHTML=`<div class="m-in">${itemVisualHTML(it)}</div>`;
+      if(it[0]===target[0]){
+        locked=true;b.classList.add('found');sfx.ok();confetti(18);coach();
+        touch(target[2],target[0],true);gStar(n);ok++;n++;
+        gLater(()=>say(`Peekaboo! You found the ${target[0]}!`),300);
+        const tTheme=THEMES.find(x=>x.id===target[2])||{type:target[2]==='shapes'?'shape':'emoji'};
+        showAnswerSpotlight(cardHTML(tTheme,target),()=>{if(gOn)next();},2300);
+      }else{
+        b.classList.add('miss');sfx.no();
+        say(`That is a ${it[0]}. Keep looking for the ${target[0]}!`);
+      }
+    };
+  }
+  next();
+}
+
+/* 10) Ghép chữ với hình (Match Word to Picture) */
+function gMatchWord(){
+  const pool=shuffle(gamePool());
+  const R=state.rounds;
+  const gObj=GAMES.find(g=>g.id==='g_match')||GAMES[0];
+  gOpen(gObj,R);
+  let n=0,ok=0,locked=false,target=null;
+  function next(){
+    if(!gOn)return;
+    if(n>=R)return gFinish(ok);
+    locked=false;
+    target=pool[n%pool.length];
+    const numChoices=Math.min(6,Math.max(3,P().choices));
+    const others=shuffle(pool.filter(i=>i!==target)).slice(0,numChoices-1);
+    const choices=shuffle([target,...others]);
+    const w=target[0];
+    const firstCh=w[0].toUpperCase();
+    const mwVisual = it => {
+      const cp = getCustomPhoto(it[2], it[0]);
+      if (cp) return `<img class="real-photo" src="${cp}" alt="${it[0].replace(/"/g,'&quot;')}">`;
+      if (it[2] === 'shapes') return `<div class="shape-box">${SHAPES_SVG[it[1]]||''}</div>`;
+      if (isPhotoTheme(it[2])) return photoImgHTML(it[2], it[0], it[1], 'div', 'em');
+      return `<div class="em">${it[1]}</div>`;
+    };
+    $('#gArea').innerHTML=`<div class="prompt"><button class="round" id="gRep">🔊</button><div class="bubble">Match the word!</div></div>
+      <div class="mw-stage">
+        <div class="mw-word">${w}</div>
+        <div class="mw-letter">Starts with letter <b>${firstCh}</b></div>
+      </div>
+      <div class="cards sm" id="mwCards">${choices.map(it=>`<button class="card ${(isPhotoTheme(it[2])||getCustomPhoto(it[2],it[0]))?'has-photo':''}" data-w="${it[0]}">${mwVisual(it)}</button>`).join('')}</div>`;
+    applyCardGrid($('#mwCards'),choices.length);
+    const spoken=`Find the picture for ${w}. It starts with ${firstCh}.`;
+    $('#gRep').onclick=()=>say(spoken);
+    gLater(()=>say(spoken),250);
+    $('#mwCards').onclick=e=>{
+      const b=e.target.closest('.card');if(!b||locked)return;
+      if(b.dataset.w===target[0]){
+        locked=true;b.classList.add('right');sfx.ok();confetti(16);coach();
+        touch(target[2],target[0],true);gStar(n);ok++;n++;
+        gLater(()=>say(PRAISE[Math.random()*PRAISE.length|0]+' '+target[0]),300);
+        const tTheme=THEMES.find(x=>x.id===target[2])||{type:target[2]==='shapes'?'shape':'emoji'};
+        showAnswerSpotlight(cardHTML(tTheme,target),()=>{if(gOn)next();},2300);
+      }else{
+        b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
+        sfx.no();say(`Not quite! Find ${target[0]}`);
+      }
+    };
+  }
+  next();
+}
+
+/* ---------- CHẾ ĐỘ HỌC NHANH 5 PHÚT (GUIDED FLOW) ---------- */
+$('#quickStartBtn').onclick=()=>{
+  sfx.tap();
+  const ts=enabledThemes().filter(t=>t.id!=='numbers');
+  const pickTheme=(ts.length?ts:enabledThemes())[Math.floor(Math.random()*(ts.length||enabledThemes().length))];
+  openLearn(pickTheme.id);
+};
+
 /* ---------- CALENDAR ---------- */
 let calY=0,calM=0,calSel='';
 const studied=L=>!!(L&&((L.p||0)>0||(L.g||0)>0||Object.keys(L.w||{}).length>0));
@@ -1822,20 +2407,111 @@ function renderSettings(){
   $('#sMode').value=state.mode;$('#sPer').value=String(state.perDay);
   $('#sNew').value=String(state.newPerDay);$('#sRounds').value=String(state.rounds);
   $('#sUiMode').value=state.uiMode||'auto';
+  $('#sBgTheme').value=state.bgTheme||'purple';
   $('#sPhotoThemes').innerHTML=THEMES.filter(t=>PHOTO_ELIGIBLE.includes(t.id)).map(t=>{
     const on=isPhotoTheme(t.id);
-    return `<div class="photo-row">
+    const cnt=countCustomPhotos(t.id);
+    const isOpen=(openCustTheme===t.id);
+    let drawer='';
+    if(isOpen){
+      drawer=`<div class="cust-drawer">`+t.items.map(it=>{
+        const [w,em,,vi]=it;
+        const cp=getCustomPhoto(t.id,w);
+        const inpId=`up_${t.id}_${w.replace(/[^a-z0-9]/gi,'_')}`;
+        return `<div class="cust-item">
+          ${cp?`<img src="${cp}" alt="${w}">`:`<div class="cust-em">${em}</div>`}
+          <div><b>${w}</b>${vi?`<br><small class="tip">${vi}</small>`:''}</div>
+          <div class="cust-acts">
+            <label class="btn-up" for="${inpId}">${cp?'Đổi ảnh':'Chọn ảnh'}</label>
+            <input type="file" accept="image/*" id="${inpId}" data-tid="${t.id}" data-w="${w}" style="display:none">
+            ${cp?`<button type="button" class="del" data-del-tid="${t.id}" data-del-w="${w}">Xóa</button>`:''}
+          </div>
+        </div>`;
+      }).join('')+`</div>`;
+    }
+    return `<div class="photo-row" style="flex-wrap:wrap">
       <span>${t.em} <b>${t.name}</b> <small class="tip">(${t.vi})</small></span>
-      <span class="seg" data-tid="${t.id}">
-        <button type="button" data-val="0" class="${!on?'on':''}">🎨 Minh họa</button>
-        <button type="button" data-val="1" class="${on?'on':''}">📷 Ảnh thật</button>
+      <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn-cust ${cnt?'has':''}" data-toggle-cust="${t.id}">📸 Ảnh riêng${cnt?` (${cnt})`:''}</button>
+        <span class="seg" data-tid="${t.id}">
+          <button type="button" data-val="0" class="${!on?'on':''}">🎨 Minh họa</button>
+          <button type="button" data-val="1" class="${on?'on':''}">📷 Ảnh thật</button>
+        </span>
       </span>
-    </div>`;
+    </div>${drawer}`;
   }).join('');
-  $('#sFilters').innerHTML=
-    THEMES.map(t=>`<label class="chk"><input type="checkbox" data-k="t_${t.id}" ${state.off['t_'+t.id]?'':'checked'}> ${t.em} ${t.name}</label>`).join('')+
-    '<div class="row"></div>'+
-    GAMES.map(g=>`<label class="chk"><input type="checkbox" data-k="${g.id}" ${state.off[g.id]?'':'checked'}> ${g.em} ${g.name}</label>`).join('');
+  function ensureThemeGroups(){
+    state.themeGroups = state.themeGroups || { activeBatch: '1', topics: {} };
+    if(!state.themeGroups.topics) state.themeGroups.topics = {};
+    THEMES.forEach(t=>{
+      if(!state.themeGroups.topics[t.id]){
+        state.themeGroups.topics[t.id] = {
+          g1: !state.off['t_'+t.id],
+          g2: false,
+          g3: false,
+          customEnabled: false,
+          customCount: t.id==='numbers' ? 10 : 5
+        };
+      }
+    });
+    return state.themeGroups;
+  }
+  function renderGroupFilters(){
+    const tg = ensureThemeGroups();
+    const b = tg.activeBatch || '1';
+    let g1c=0,g2c=0,g3c=0,customTotal=0;
+    THEMES.forEach(t=>{
+      const ts = tg.topics[t.id];
+      if(ts.g1) g1c++;
+      if(ts.g2) g2c++;
+      if(ts.g3) g3c++;
+      if(ts.customEnabled) customTotal += ts.customCount;
+    });
+    const gamesOn = GAMES.filter(g=>!state.off[g.id]).length;
+    const batchHTML = `
+      <div class="grp-section-title">Chỉnh hàng loạt theo nhóm:</div>
+      <div class="grp-batch-bar">
+        <button type="button" class="grp-batch-btn ${b==='1'?'active':''}" data-batch="1">${b==='1'?'✔':'○'} Chọn Nhóm 1 (Cơ bản)</button>
+        <button type="button" class="grp-batch-btn ${b==='2'?'active':''}" data-batch="2">${b==='2'?'✔':'○'} Chọn Nhóm 2 (Mở rộng)</button>
+        <button type="button" class="grp-batch-btn ${b==='3'?'active':''}" data-batch="3">${b==='3'?'✔':'○'} Chọn Nhóm 3 (Nâng cao)</button>
+        <button type="button" class="grp-batch-btn ${b==='custom'?'active':''}" data-batch="custom">${b==='custom'?'✔':'⚙'} Chọn Custom</button>
+        <div class="grp-status-pill">N1: ${g1c} · N2: ${g2c} · N3: ${g3c} · Custom: +${customTotal} · Game bật: ${gamesOn}/${GAMES.length}</div>
+      </div>`;
+    const topicsHTML = `<div class="grp-section-title">Chủ đề từ vựng &amp; số đếm:</div><div class="grp-topics-grid">` +
+      THEMES.map(t=>{
+        const ts = tg.topics[t.id];
+        const labels = t.id==='numbers'
+          ? ['Nhóm 1 (Số 1–50)','Nhóm 2 (Số 51–100)','Nhóm 3 (Số 101–200)']
+          : ['Nhóm 1 (Cơ bản)','Nhóm 2 (Mở rộng)','Nhóm 3 (Nâng cao)'];
+        const unit = t.id==='numbers' ? 'số' : 'từ';
+        return `<div class="grp-topic-card">
+          <div><div class="grp-topic-name">${t.em} ${t.vi}</div><div class="grp-topic-sub">(${t.name})</div></div>
+          <button type="button" class="grp-row ${ts.g1?'active':''}" data-tid="${t.id}" data-gk="g1"><span>${ts.g1?'✔':'○'} ${labels[0]}</span></button>
+          <button type="button" class="grp-row ${ts.g2?'active':''}" data-tid="${t.id}" data-gk="g2"><span>${ts.g2?'✔':'○'} ${labels[1]}</span></button>
+          <button type="button" class="grp-row ${ts.g3?'active':''}" data-tid="${t.id}" data-gk="g3"><span>${ts.g3?'✔':'○'} ${labels[2]}</span></button>
+          <div class="grp-custom-row ${ts.customEnabled?'active':''}">
+            <span class="grp-custom-title" data-tid="${t.id}" data-gk="custom">${ts.customEnabled?'✔':'⚙'} Custom (+thêm ${unit})</span>
+            <span class="grp-stepper">
+              <button type="button" class="grp-step-btn" data-tid="${t.id}" data-step="-1">−</button>
+              <span class="grp-step-val">+${ts.customCount}</span>
+              <button type="button" class="grp-step-btn" data-tid="${t.id}" data-step="1">+</button>
+            </span>
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    const gamesHTML = `<div class="grp-section-title">Trò chơi luyện tập:</div><div class="grp-games-grid">` +
+      GAMES.map(g=>{
+        const isOn = !state.off[g.id];
+        return `<div class="grp-game-card">
+          <div class="grp-game-top">
+            <div><div class="grp-game-title">${g.em} ${g.vi}</div><div class="grp-game-en">(${g.name})</div></div>
+            <button type="button" class="grp-toggle-btn ${isOn?'':'off'}" data-gid="${g.id}">${isOn?'Bật':'Tắt'}</button>
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    $('#sFilters').innerHTML = batchHTML + topicsHTML + gamesHTML;
+  }
+  renderGroupFilters();
 }
 function openParent(){
   $('#pStars').textContent=state.stars;$('#pGames').textContent=state.games;$('#pWords').textContent=knownWords();
@@ -1886,13 +2562,42 @@ $('#sRegen').onclick=()=>{resetDaily();renderToday();};
 $('#sUiMode').onchange=e=>{
   state.uiMode=e.target.value;save();applyUiMode();
 };
+$('#sBgTheme').onchange=e=>{
+  state.bgTheme=e.target.value;save();applyBgTheme();
+};
 $('#sPhotoThemes').onclick=e=>{
+  const tog=e.target.closest('button[data-toggle-cust]');
+  if(tog){
+    const tid=tog.dataset.toggleCust;
+    openCustTheme=(openCustTheme===tid)?null:tid;
+    renderSettings();return;
+  }
+  const del=e.target.closest('button[data-del-tid]');
+  if(del){
+    const k=del.dataset.delTid+':'+del.dataset.delW;
+    delete CUSTOM_PHOTOS[k];
+    saveCustomPhotos();renderSettings();renderToday();
+    return;
+  }
   const btn=e.target.closest('button[data-val]');if(!btn)return;
   const seg=btn.closest('.seg');if(!seg)return;
   const tid=seg.dataset.tid;
   state.photoThemes=state.photoThemes||{};
   state.photoThemes[tid]=(btn.dataset.val==='1');
   save();renderSettings();renderHome();renderToday();
+};
+$('#sPhotoThemes').onchange=async e=>{
+  const inp=e.target.closest('input[type="file"]');if(!inp||!inp.files||!inp.files[0])return;
+  const tid=inp.dataset.tid,w=inp.dataset.w;
+  try{
+    const dataUrl=await resizeImageFile(inp.files[0],480,0.8);
+    CUSTOM_PHOTOS[tid+':'+w]=dataUrl;
+    saveCustomPhotos();
+    renderSettings();renderToday();
+    sfx.ok();
+  }catch(err){
+    alert('Không đọc được ảnh này. Hãy chọn ảnh khác (JPG/PNG).');
+  }
 };
 $('#btnPhotoAllOn').onclick=()=>{
   state.photoThemes=state.photoThemes||{};
@@ -1922,11 +2627,55 @@ $('#btnPhotoPreload').onclick=async()=>{
   st.textContent=`✅ Hoàn tất! Đã lưu ${okCnt}/${targets.length} ảnh thật (tìm theo tiếng Việt) vào bộ nhớ đệm.`;
   renderToday();
 };
-$('#sFilters').onchange=e=>{
-  const c=e.target.closest('input[data-k]');if(!c)return;
-  const k=c.dataset.k;state.off[k]=!c.checked;
-  if(THEMES.every(t=>state.off['t_'+t.id])){state.off[k]=false;c.checked=true;}
-  settingsChanged();
+$('#sFilters').onclick=e=>{
+  const tg = state.themeGroups || (state.themeGroups={activeBatch:'1',topics:{}});
+  const batchBtn = e.target.closest('.grp-batch-btn');
+  if(batchBtn){
+    const b = batchBtn.dataset.batch;
+    tg.activeBatch = b;
+    THEMES.forEach(t=>{
+      const ts = tg.topics[t.id] || (tg.topics[t.id]={g1:true,g2:false,g3:false,customEnabled:false,customCount:t.id==='numbers'?10:5});
+      if(b==='1'){ts.g1=true;ts.g2=false;ts.g3=false;ts.customEnabled=false;}
+      else if(b==='2'){ts.g1=true;ts.g2=true;ts.g3=false;ts.customEnabled=false;}
+      else if(b==='3'){ts.g1=true;ts.g2=true;ts.g3=true;ts.customEnabled=false;}
+      else if(b==='custom'){ts.customEnabled=true;}
+      state.off['t_'+t.id] = !(ts.g1||ts.g2||ts.g3||ts.customEnabled);
+    });
+    settingsChanged(); renderSettings(); return;
+  }
+  const grpBtn = e.target.closest('.grp-row');
+  if(grpBtn){
+    const tid=grpBtn.dataset.tid, gk=grpBtn.dataset.gk;
+    const ts=tg.topics[tid];
+    ts[gk]=!ts[gk];
+    state.off['t_'+tid] = !(ts.g1||ts.g2||ts.g3||ts.customEnabled);
+    if(THEMES.every(t=>state.off['t_'+t.id])){ts[gk]=true;state.off['t_'+tid]=false;}
+    settingsChanged(); renderSettings(); return;
+  }
+  const custTitle = e.target.closest('.grp-custom-title');
+  if(custTitle){
+    const tid=custTitle.dataset.tid;
+    const ts=tg.topics[tid];
+    ts.customEnabled=!ts.customEnabled;
+    state.off['t_'+tid] = !(ts.g1||ts.g2||ts.g3||ts.customEnabled);
+    if(THEMES.every(t=>state.off['t_'+t.id])){ts.customEnabled=true;state.off['t_'+tid]=false;}
+    settingsChanged(); renderSettings(); return;
+  }
+  const stepBtn = e.target.closest('.grp-step-btn');
+  if(stepBtn){
+    const tid=stepBtn.dataset.tid, delta=+stepBtn.dataset.step;
+    const ts=tg.topics[tid];
+    ts.customCount=Math.min(200,Math.max(1,ts.customCount+delta));
+    ts.customEnabled=true;
+    state.off['t_'+tid]=false;
+    settingsChanged(); renderSettings(); return;
+  }
+  const gToggle = e.target.closest('.grp-toggle-btn');
+  if(gToggle){
+    const gid=gToggle.dataset.gid;
+    state.off[gid]=!state.off[gid];
+    settingsChanged(); renderSettings(); return;
+  }
 };
 $('#pCal').onclick=()=>openCal();
 $('#pSound').onclick=()=>{state.muted=!state.muted;save();refreshStars();};
@@ -1934,9 +2683,155 @@ const testSay=()=>{const m=state.muted;state.muted=false;say('Hello! Can you fin
 $('#pTest').onclick=testSay;
 $('#pVoice').onchange=e=>{state.voice=e.target.value;save();pickVoice();$('#voiceInfo').textContent=`Giọng đọc đang dùng: ${voice?voice.name:''}`;testSay();};
 $('#pRate').onchange=e=>{state.rate=parseFloat(e.target.value);save();testSay();};
+/* ---------- XUẤT / NHẬP MÃ ĐỒNG BỘ NÉN GỌN ---------- */
+function buildCompactSyncObj(){
+  const payload = {
+    v: 1,
+    s: state.stars || 0,
+    g: state.games || 0,
+    m: !!state.muted,
+    by: state.by || {},
+    vo: state.voice || '',
+    ra: state.rate ?? 0.82,
+    ui: state.uiMode || 'auto',
+    bg: state.bgTheme || 'purple',
+    lv: state.level ?? 4,
+    cu: state.custom || undefined,
+    md: state.mode || 'daily',
+    pd: state.perDay ?? 4,
+    nd: state.newPerDay ?? 3,
+    ro: state.rounds ?? 5,
+    off: Object.keys(state.off || {}).length ? state.off : undefined,
+    pr: state.prog || {},
+    lg: state.log || {}
+  };
+  const hasCustomPhoto = Object.values(state.photoThemes || {}).some(Boolean);
+  if(hasCustomPhoto) payload.pt = state.photoThemes;
+  return payload;
+}
+
+async function compressToCode(str){
+  if(typeof CompressionStream === 'undefined') return str;
+  const cs = new CompressionStream('deflate-raw');
+  const writer = cs.writable.getWriter();
+  writer.write(new TextEncoder().encode(str));
+  writer.close();
+  const buf = await new Response(cs.readable).arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for(let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return 'BG1:' + btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+async function decompressFromCode(code){
+  if(!code.startsWith('BG1:')) return code;
+  if(typeof DecompressionStream === 'undefined') throw new Error('Trình duyệt không hỗ trợ giải nén BG1');
+  let b64 = code.slice(4).replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length % 4) b64 += '=';
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const ds = new DecompressionStream('deflate-raw');
+  const writer = ds.writable.getWriter();
+  writer.write(bytes);
+  writer.close();
+  return await new Response(ds.readable).text();
+}
+
+function applyImportedSync(parsed){
+  if(parsed && parsed.v === 1 && typeof parsed.s === 'number'){
+    const keepCfg = {
+      muted: state.muted, voice: state.voice, rate: state.rate,
+      uiMode: state.uiMode, photoThemes: state.photoThemes,
+      level: state.level, custom: state.custom, mode: state.mode,
+      perDay: state.perDay, newPerDay: state.newPerDay, rounds: state.rounds, off: state.off
+    };
+    state = Object.assign(JSON.parse(JSON.stringify(DEF)), keepCfg, {
+      stars: parsed.s,
+      games: parsed.g || 0,
+      muted: !!parsed.m,
+      by: parsed.by || {},
+      voice: parsed.vo || '',
+      rate: typeof parsed.ra === 'number' ? parsed.ra : 0.82,
+      uiMode: parsed.ui || 'auto',
+      bgTheme: parsed.bg || 'purple',
+      photoThemes: parsed.pt || {},
+      level: parsed.lv ?? 4,
+      custom: parsed.cu,
+      mode: parsed.md || 'daily',
+      perDay: parsed.pd ?? 4,
+      newPerDay: parsed.nd ?? 3,
+      rounds: parsed.ro ?? 5,
+      off: parsed.off || {},
+      prog: parsed.pr || {},
+      log: parsed.lg || {},
+      daily: { date: '', sets: {}, nw: {} },
+      appVersion: 2,
+      lvlVer: 3
+    });
+    return { stars: state.stars, games: state.games };
+  }
+  if(parsed && typeof parsed === 'object' && typeof parsed.stars === 'number'){
+    state = Object.assign(JSON.parse(JSON.stringify(DEF)), parsed, {
+      daily: { date: '', sets: {}, nw: {} },
+      appVersion: 2,
+      lvlVer: 3
+    });
+    return { stars: state.stars, games: state.games };
+  }
+  throw new Error('Invalid backup data');
+}
+
+$('#pExport').onclick = async () => {
+  const box = $('#pSyncBox'), msg = $('#pSyncMsg');
+  const jsonStr = JSON.stringify(buildCompactSyncObj());
+  const raw = await compressToCode(jsonStr);
+  box.value = raw;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(raw);
+    }else{
+      box.select(); document.execCommand('copy');
+    }
+    msg.textContent = `✅ Đã xuất mã nén (${raw.length} ký tự) và sao chép.`;
+    sfx.ok();
+  }catch(e){
+    msg.textContent = `✅ Đã xuất mã nén (${raw.length} ký tự). Chạm giữ để chọn tất cả và sao chép.`;
+    sfx.tap();
+  }
+};
+
+$('#pImport').onclick = async () => {
+  const box = $('#pSyncBox'), msg = $('#pSyncMsg');
+  let raw = box.value.trim();
+  if(!raw && navigator.clipboard && navigator.clipboard.readText){
+    try{ raw = (await navigator.clipboard.readText()).trim(); if(raw) box.value = raw; }catch(e){}
+  }
+  if(!raw){
+    msg.textContent = '⚠️ Vui lòng dán mã dữ liệu vào ô phía trên trước khi nhập.';
+    return;
+  }
+  try{
+    const jsonStr = await decompressFromCode(raw);
+    const cleaned = jsonStr.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+    const parsed = JSON.parse(cleaned);
+    const previewStars = (parsed.v === 1) ? parsed.s : parsed.stars;
+    const previewGames = (parsed.v === 1) ? (parsed.g || 0) : (parsed.games || 0);
+    if(typeof previewStars !== 'number') throw new Error('Invalid backup data');
+    if(confirm(`Nhập dữ liệu này (${previewStars} ⭐, ${previewGames} lượt chơi)? Dữ liệu hiện tại trên máy này sẽ được ghi đè.`)){
+      applyImportedSync(parsed);
+      save(); renderHome(); refreshStars(); openParent();
+      $('#pSyncMsg').textContent = '✅ Đã nhập mã và đồng bộ dữ liệu thành công!';
+      sfx.ok();
+    }
+  }catch(e){
+    msg.textContent = '❌ Mã không hợp lệ. Hãy kiểm tra lại mã đã sao chép.';
+    sfx.no();
+  }
+};
 $('#pReset').onclick=()=>{
   if(confirm('Xóa toàn bộ điểm, tiến độ và lịch học? (Cài đặt được giữ lại)')){
-    const keep={muted:state.muted,voice:state.voice,rate:state.rate,uiMode:state.uiMode,photoThemes:state.photoThemes,level:state.level,custom:state.custom,lvlVer:3,mode:state.mode,perDay:state.perDay,newPerDay:state.newPerDay,rounds:state.rounds,off:state.off};
+    const keep={muted:state.muted,voice:state.voice,rate:state.rate,uiMode:state.uiMode,bgTheme:state.bgTheme,photoThemes:state.photoThemes,level:state.level,custom:state.custom,lvlVer:3,mode:state.mode,perDay:state.perDay,newPerDay:state.newPerDay,rounds:state.rounds,off:state.off};
     state=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);save();refreshStars();renderHome();openParent();
   }
 };
