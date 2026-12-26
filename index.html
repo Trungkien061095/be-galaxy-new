@@ -66,10 +66,10 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Rounde
 .cards.r3{grid-template-rows:repeat(3,minmax(0,1fr))}
 .card{position:relative;width:100%;height:100%;min-height:0;background:#fff;color:#2a1a6e;border:none;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:28px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .12s;padding:10px;overflow:hidden}
 .card:active{transform:scale(.95)}
-.card .em{font-size:min(126px,14vh);line-height:1}
-.card .dot{width:105px;height:105px;border-radius:50%;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
-.card .num{font-size:96px;font-weight:900;line-height:1;color:var(--pri)}
-.card .shape-box{width:min(136px,15vh);height:min(136px,15vh);display:grid;place-items:center}
+.card .em{font-size:clamp(88px,22vh,220px);line-height:1}
+.card .dot{width:clamp(96px,20vh,175px);height:clamp(96px,20vh,175px);border-radius:50%;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
+.card .num{font-size:clamp(88px,20vh,180px);font-weight:900;line-height:1;color:var(--pri)}
+.card .shape-box{width:clamp(108px,22vh,210px);height:clamp(108px,22vh,210px);display:grid;place-items:center}
 .card .shape-box svg{width:100%;height:100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.14))}
 .card .txt{font-size:24px;text-align:center;line-height:1.1}
 .card .subtxt{font-size:18px;font-weight:700;color:#6c5ce7;margin-top:-2px}
@@ -140,9 +140,9 @@ body.ui-mobile .spot-next{font-size:22px;padding:11px 30px}
 .counts{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;max-width:780px;line-height:1.1}
 .counts span{display:inline-block;animation:pop .5s backwards}
 .cards.sm .card{min-height:0}
-.cards.sm .em{font-size:84px}
-.cards.sm .num{font-size:84px}
-.cards.sm .shape-box{width:95px;height:95px}
+.cards.sm .em{font-size:clamp(78px,19vh,170px)}
+.cards.sm .num{font-size:clamp(78px,19vh,165px)}
+.cards.sm .shape-box{width:clamp(86px,19vh,165px);height:clamp(86px,19vh,165px)}
 #sky{position:absolute;inset:0;overflow:hidden}
 .balloon{position:absolute;bottom:-240px;width:150px;height:185px;border-radius:50% 50% 47% 47%;display:grid;place-items:center;font-size:82px;box-shadow:inset -14px -14px 0 rgba(0,0,0,.12),0 8px 20px rgba(0,0,0,.25);animation:rise linear forwards;touch-action:manipulation;cursor:pointer}
 .balloon span{display:block;line-height:1}
@@ -270,17 +270,17 @@ body.ui-mobile .sect{font-size:20px;margin:8px 2px 0}
 body.ui-mobile .title{font-size:21px;gap:8px}
 body.ui-mobile .cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;padding:6px 0}
 body.ui-mobile .card{min-height:0;border-radius:22px;padding:8px;gap:4px}
-body.ui-mobile .card .em{font-size:64px}
-body.ui-mobile .card .dot{width:68px;height:68px}
-body.ui-mobile .card .num{font-size:64px}
-body.ui-mobile .card .shape-box{width:72px;height:72px}
+body.ui-mobile .card .em{font-size:clamp(72px,14vh,118px)}
+body.ui-mobile .card .dot{width:clamp(76px,13vh,110px);height:clamp(76px,13vh,110px)}
+body.ui-mobile .card .num{font-size:clamp(72px,13vh,108px)}
+body.ui-mobile .card .shape-box{width:clamp(82px,14vh,116px);height:clamp(82px,14vh,116px)}
 body.ui-mobile .card .real-photo{width:100%;height:100%;border-radius:22px}
 body.ui-mobile .card.has-photo{min-height:0;padding:6px}
 body.ui-mobile #learnCards .card.has-photo{padding:6px 6px 34px 6px}
 body.ui-mobile #learnCards .card.has-photo.has-sub{padding:6px 6px 48px 6px}
 body.ui-mobile .card.has-photo .txt{font-size:19px;padding:14px 6px 6px}
 body.ui-mobile .cards.sm .card{min-height:0}
-body.ui-mobile .cards.sm .em,body.ui-mobile .cards.sm .num{font-size:52px}
+body.ui-mobile .cards.sm .em,body.ui-mobile .cards.sm .num{font-size:clamp(64px,12vh,96px)}
 body.ui-mobile .cards.sm .real-photo{width:100%;height:100%;border-radius:20px}
 body.ui-mobile .card .txt{font-size:19px}
 body.ui-mobile .card .subtxt{font-size:13px}
@@ -365,6 +365,24 @@ body.ui-mobile .guide-card ul{font-size:15px}
 .grp-toggle-btn{background:#2cc78c!important;color:#0b241b!important;border:none!important;border-radius:999px!important;padding:5px 12px!important;font-size:12px!important;font-weight:800!important;margin:0!important;cursor:pointer;flex-shrink:0}
 .grp-toggle-btn.off{background:#535b6d!important;color:#dbe0ea!important}
 
+
+/* ===== BẢN SỬA v28 ===== */
+#penGuide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#penCanvas{position:relative;z-index:2}
+.pen-badge{z-index:3}
+.planet{position:relative}
+.adult-tag{position:absolute;top:10px;right:10px;font-size:13px;font-weight:800;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:14px}
+.pen-swatch{width:44px;height:44px}
+.pen-tool{min-height:44px}
+#planets,.grid{padding-bottom:90px}
+body.ui-mobile .round{width:44px;height:44px;font-size:20px}
+body.ui-mobile .gear{width:44px;height:44px;font-size:20px;left:6px;bottom:6px;opacity:.55}
+#lvlBadge,#quickStartBtn{min-height:44px}
+body.ui-mobile .pen-bar{gap:6px;flex-wrap:wrap;justify-content:center}
+body.ui-mobile .pen-swatch{width:36px;height:36px}
+body.ui-mobile .pen-tool{padding:6px 12px;font-size:15px;min-height:40px}
+body.ui-mobile .pen-badge{top:auto;bottom:8px;right:8px;font-size:12px;padding:4px 10px}
+body.ui-mobile .adult-tag{font-size:11px;top:6px;right:6px;padding:3px 8px}
 </style>
 </head>
 <body>
@@ -503,6 +521,15 @@ body.ui-mobile .guide-card ul{font-size:15px}
         <label class="chk"><input type="checkbox" id="cSimple"> Chỉ hỏi kiểu đơn giản “Where is…?”</label>
         <label class="chk"><input type="checkbox" id="cHint"> Câu hỏi gợi ý nâng cao</label>
       </div>
+    </div>
+
+    <div class="panel"><h3>✏️ Tô số, cộng trừ &amp; bút</h3>
+      <div class="row">Tô số tới: <select id="sTraceMax"><option value="9">9</option><option value="20">20</option><option value="30">30</option><option value="50">50</option></select></div>
+      <div class="row">Cộng trừ trong phạm vi: <select id="sMathMax"><option value="5">5</option><option value="10">10</option><option value="20">20</option></select></div>
+      <div class="row">Phép tính: <select id="sMathMode"><option value="both">Cộng và trừ</option><option value="add">Chỉ cộng</option><option value="sub">Chỉ trừ</option></select></div>
+      <div class="row"><label><input type="checkbox" id="sMathVis"> Hiện hình đồ vật khi cộng trừ</label></div>
+      <div class="row"><label><input type="checkbox" id="sBilingual"> Đọc song ngữ Việt → Anh (số, cộng trừ)</label></div>
+      <div class="row"><label><input type="checkbox" id="sPenLock"> Chống tì tay: khi dùng bút thì khóa cảm ứng ngón/lòng bàn tay</label></div>
     </div>
 
     <div class="panel"><h3>📱 Giao diện &amp; Màu nền</h3>
@@ -688,12 +715,13 @@ const GAMES=[
   {id:'g_memory',name:'Memory',vi:'Lật hình',em:'🃏',color:'linear-gradient(160deg,#5ee7df,#3b82f6)',start:()=>gMemory()},
   {id:'g_shadow',name:'Shadows',vi:'Đoán bóng',em:'🌑',color:'linear-gradient(160deg,#9aa8c7,#4a5578)',start:()=>gShadow()},
   {id:'g_count',name:'Count objects',vi:'Đếm đồ vật',em:'🔟',color:'linear-gradient(160deg,#ffd86f,#f59e0b)',start:()=>gCount()},
-  {id:'g_listen',name:'Listen & Do',vi:'Nghe và làm theo',em:'👂',color:'linear-gradient(160deg,#8bd3ff,#5576d9)',start:()=>gListenDo()},
-  {id:'g_echo',name:'Listen & Repeat',vi:'Nghe và lặp lại',em:'🎤',color:'linear-gradient(160deg,#a18cd1,#fbc2eb)',start:()=>gListenRepeat()},
+  {id:'g_listen',adult:true,name:'Listen & Do',vi:'Nghe và làm theo',em:'👂',color:'linear-gradient(160deg,#8bd3ff,#5576d9)',start:()=>gListenDo()},
+  {id:'g_echo',adult:true,name:'Listen & Repeat',vi:'Nghe và lặp lại',em:'🎤',color:'linear-gradient(160deg,#a18cd1,#fbc2eb)',start:()=>gListenRepeat()},
   {id:'g_pen',name:'Trace & Connect',vi:'Tô & Nối (Bút / Tay)',em:'✏️',color:'linear-gradient(160deg,#f6d365,#fda085)',start:()=>gPenTrace()},
   {id:'g_odd',name:'Odd One Out',vi:'Tìm hình khác loại',em:'🧐',color:'linear-gradient(160deg,#43e97b,#38f9d7)',start:()=>gOddOneOut()},
   {id:'g_box',name:'Mystery Box',vi:'Mở hộp bí mật',em:'🎁',color:'linear-gradient(160deg,#fa709a,#fee140)',start:()=>gMysteryBox()},
-  {id:'g_match',name:'Match Word',vi:'Ghép chữ với hình',em:'🔤',color:'linear-gradient(160deg,#30cfd0,#330867)',start:()=>gMatchWord()}
+  {id:'g_match',name:'Match Word',vi:'Ghép chữ với hình',em:'🔤',color:'linear-gradient(160deg,#30cfd0,#330867)',start:()=>gMatchWord()},
+  {id:'g_math',name:'Add & Subtract',vi:'Cộng trừ vui',em:'➕',color:'linear-gradient(160deg,#fbbf24,#ef4444)',start:()=>gMath()}
 ];
 
 /* ---------- STORAGE & STATE ---------- */
@@ -720,6 +748,7 @@ const customFrom=p=>({choices:p.choices,countMax:p.countMax,bal:p.bal,dur:p.dur,
 // Mặc định nhẹ: ưu tiên nghe hiểu, ôn tập và học ít từ mới mỗi ngày.
 const DEF={stars:0,games:0,muted:false,by:{},voice:'',rate:0.82,
   uiMode:'auto',bgTheme:'purple',photoThemes:{},
+  traceMax:20,bilingual:true,mathMode:'both',mathMax:10,mathVis:true,penLock:true,
   level:4,mode:'daily',perDay:4,newPerDay:3,rounds:5,off:{},
   prog:{},
   log:{},
@@ -859,6 +888,50 @@ function say(text,rate=(state.rate||.88)){
     setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},80);
   }catch(e){}
 }
+/* ---------- SONG NGỮ VIỆT – ANH ---------- */
+const VI_U=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+function viNum(n){
+  n=Math.round(n);
+  if(n<10)return VI_U[n];
+  if(n===10)return 'mười';
+  if(n<20)return 'mười '+(n%10===5?'lăm':VI_U[n%10]);
+  const t=Math.floor(n/10),o=n%10;
+  if(o===0)return VI_U[t]+' mươi';
+  return VI_U[t]+' mươi '+(o===1?'mốt':(o===5?'lăm':VI_U[o]));
+}
+let viVoice=null;
+function pickViVoice(){
+  if(!window.speechSynthesis)return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));
+  viVoice=vs.find(v=>/linh/i.test(v.name))||vs[0]||null;
+}
+if(window.speechSynthesis){pickViVoice();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickViVoice);}
+function sayVi(text,rate=(state.rate||.88)){
+  if(state.muted||!window.speechSynthesis)return;
+  try{
+    if(!viVoice)pickViVoice();
+    speechSynthesis.cancel();speechSynthesis.resume();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='vi-VN';u.rate=rate;u.pitch=1.08;u.volume=1;if(viVoice)u.voice=viVoice;
+    setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},80);
+  }catch(e){}
+}
+/* say2: đọc tiếng Việt trước, tiếng Anh sau (nếu phụ huynh bật song ngữ) */
+function say2(vi,en,rate=(state.rate||.88)){
+  if(state.muted||!window.speechSynthesis)return;
+  if(state.bilingual===false||!vi){say(en,rate);return;}
+  try{
+    if(!voice)pickVoice();if(!viVoice)pickViVoice();
+    speechSynthesis.cancel();speechSynthesis.resume();
+    const a=new SpeechSynthesisUtterance(vi);
+    a.lang='vi-VN';a.rate=rate;a.pitch=1.08;a.volume=1;if(viVoice)a.voice=viVoice;
+    const b=new SpeechSynthesisUtterance(en);
+    b.lang='en-US';b.rate=rate;b.pitch=1.12;b.volume=1;if(voice)b.voice=voice;
+    setTimeout(()=>{try{speechSynthesis.speak(a);speechSynthesis.speak(b)}catch(e){}},80);
+  }catch(e){}
+}
+const sayNum=n=>say2(viNum(n)+'.',numToWord(n));
+
 let silentEl=null;
 function makeSilentWav(){
   const sr=8000,n=800,buf=new ArrayBuffer(44+n),v=new DataView(buf);
@@ -1234,6 +1307,15 @@ const APP_GUIDES = {
       'Đọc xong bấm nút Đã đọc để qua từ tiếp theo.'
     ]
   },
+  g_math: {
+    title: '➕ Cộng trừ vui',
+    short: 'Nhìn hình đồ vật rồi chọn kết quả đúng',
+    details: [
+      'Phép cộng: đếm tất cả đồ vật ở hai nhóm.',
+      'Phép trừ: các đồ vật bị gạch chéo là phần bị bớt đi.',
+      'Phụ huynh chỉnh phạm vi, phép tính và hiện/ẩn hình trong phần Cài đặt.'
+    ]
+  },
   g_pen_menu: {
     title: '✏️ Bút & Ngón tay',
     short: 'Chọn một chủ đề tô nét hoặc nối cặp bên dưới',
@@ -1244,7 +1326,7 @@ const APP_GUIDES = {
   },
   g_pen_trace: {
     title: '✏️ Tô theo nét mờ',
-    short: 'Tô theo nét đứt bằng ngón tay hoặc bút rồi bấm Xong rồi',
+    short: 'Tô theo nét đứt, bắt đầu từ chấm xanh và đi theo mũi tên',
     details: [
       'Chọn màu bút ở thanh công cụ phía trên.',
       'Dùng ngón tay hoặc bút tô theo đường nét đứt.',
@@ -1350,7 +1432,7 @@ function renderHome(){
     </button>`).join('')+
     (gs.length?`<div class="sect">🎮 Games</div>`+gs.map(g=>`
     <button class="planet" style="background:${g.color}" data-game="${g.id}">
-      <div class="em">${g.em}</div>${g.name}<small>${g.vi}</small>
+      ${g.adult?'<span class="adult-tag">👨‍👩‍👧 Cùng bố mẹ</span>':''}<div class="em">${g.em}</div>${g.name}<small>${g.vi}</small>
     </button>`).join(''):'');
 }
 $('#planets').addEventListener('click',e=>{
@@ -1409,9 +1491,7 @@ $('#learnCards').addEventListener('click',e=>{
   const it=curItems[b.dataset.i];
   b.style.animation='none';void b.offsetWidth;b.style.animation='pop .5s';
   touch(cur.id,it[0],false);
-  if(cur.id==='shapes') say(`This is a ${it[0]}`);
-  else if(cur.id==='numbers') say(`Number ${it[0]}`);
-  else say(it[0]);
+  if(cur.id==='numbers'&&/^\d+$/.test(it[1]))sayNum(+it[1]);else say(it[0]);
 });
 $('#playBtn').onclick=()=>{sfx.tap();startQuiz();};
 
@@ -1716,6 +1796,61 @@ function gCount(){
   next();
 }
 
+/* 11) Cộng trừ vui (Add & Subtract) — bằng hình đồ vật, phạm vi do phụ huynh chọn */
+function gMath(){
+  const R=state.rounds;
+  const gObj=GAMES.find(g=>g.id==='g_math');
+  gOpen(gObj,R);
+  const things=['🍎','🐥','🎈','🚗','🐟','🍓','⭐','🐶','🌸','🍪'];
+  const mx=Math.max(5,Math.min(20,state.mathMax||10));
+  const mode=state.mathMode||'both';
+  let n=0,ok=0,locked=false,speechVi='',speechEn='',ans=0;
+  function next(){
+    if(!gOn)return;
+    if(n>=R)return gFinish(ok);
+    locked=false;
+    const op=mode==='add'?'+':(mode==='sub'?'-':(n%2===0?'+':'-'));
+    const em=things[Math.random()*things.length|0];
+    let a,b,txt,vis='';
+    const grp=(k,dim)=>Array.from({length:k},(_,i)=>`<span style="${dim&&i>=k-dim?'opacity:.22;position:relative':''}">${em}${dim&&i>=k-dim?'<b style="position:absolute;left:0;right:0;top:0;color:#ff4d4d;font-size:.9em">✖</b>':''}</span>`).join('');
+    if(op==='+'){
+      a=1+(Math.random()*(mx-1)|0);b=1+(Math.random()*(mx-a)|0);
+      if(a+b>mx){b=mx-a;if(b<1){a=1;b=1;}}
+      ans=a+b;txt=`${a} + ${b} = ?`;
+      speechVi=`${viNum(a)} cộng ${viNum(b)} bằng mấy?`;speechEn=`What is ${numToWord(a)} plus ${numToWord(b)}?`;
+      if(state.mathVis!==false)vis=`<div class="counts" style="font-size:${mx>10?40:56}px;gap:6px"><span>${grp(a)}</span><b style="font-size:.9em">+</b><span>${grp(b)}</span></div>`;
+    }else{
+      a=2+(Math.random()*(mx-1)|0);b=1+(Math.random()*(a-1)|0);
+      ans=a-b;txt=`${a} − ${b} = ?`;
+      speechVi=`${viNum(a)} trừ ${viNum(b)} bằng mấy?`;speechEn=`What is ${numToWord(a)} minus ${numToWord(b)}?`;
+      if(state.mathVis!==false)vis=`<div class="counts" style="font-size:${mx>10?40:56}px;gap:6px"><span>${grp(a,b)}</span></div>`;
+    }
+    const nCh=Math.max(3,Math.min(5,P().countCh));
+    const near=[];for(let v=0;v<=mx+2;v++)if(v!==ans)near.push([v,Math.abs(v-ans)+Math.random()*2.2]);
+    near.sort((x,y)=>x[1]-y[1]);
+    const choices=shuffle([ans,...near.slice(0,nCh-1).map(x=>x[0])]);
+    $('#gArea').innerHTML=`<div class="prompt"><button class="round" id="gRep">🔊</button><div class="bubble">${txt}</div></div>
+      <div class="stage">${vis||`<div style="font-size:clamp(54px,9vw,92px);font-weight:900;background:rgba(255,255,255,.14);padding:18px 42px;border-radius:32px">${txt}</div>`}</div>
+      <div class="cards sm" id="mCards">${choices.map(c=>`<button class="card" data-n="${c}"><div class="num">${c}</div></button>`).join('')}</div>`;
+    applyCardGrid($('#mCards'),choices.length);
+    const speak=()=>say2(speechVi,speechEn);
+    $('#gRep').onclick=speak;gLater(speak,250);
+    $('#mCards').onclick=e=>{
+      const bt=e.target.closest('.card');if(!bt||locked)return;
+      if(+bt.dataset.n===ans){
+        locked=true;bt.classList.add('right');sfx.ok();confetti(16);
+        touch('numbers',numToWord(ans),true);gStar(n);ok++;n++;
+        gLater(()=>say2(`Đúng rồi! ${viNum(ans)}!`,`Yes! ${numToWord(ans)}!`),350);
+        showAnswerSpotlight(`<div class="num">${ans}</div><div class="txt">${op==='+'?`${a} + ${b}`:`${a} − ${b}`} = ${ans}</div>`,()=>{if(gOn)next();},2400);
+      }else{
+        bt.classList.remove('wrong');void bt.offsetWidth;bt.classList.add('wrong');
+        sfx.no();say2('Thử lại nhé!','Try again!');
+      }
+    };
+  }
+  next();
+}
+
 /* 5) Nghe và làm theo: người lớn cùng bé thực hiện hành động thật */
 function gListenDo(){
   const actionTheme=THEMES.find(t=>t.id==='actions');
@@ -1741,6 +1876,59 @@ function gListenDo(){
 }
 
 /* 6) Bút cảm ứng & Ngón tay: Chia danh mục riêng (Số, Chữ cái, Hình học, Dấu câu, Nối cặp) */
+/* ---------- CHỐNG TÌ TAY KHI DÙNG BÚT + CHỈ 1 CON TRỎ ---------- */
+let penSeen=false,penActiveId=null;
+['pointerdown','pointermove','pointerup','pointercancel'].forEach(t=>{
+  document.addEventListener(t,e=>{
+    const c=e.target;
+    if(!(c&&c.id==='penCanvas'))return;
+    if(e.pointerType==='pen'&&!penSeen){
+      penSeen=true;
+      document.querySelectorAll('.pen-badge').forEach(b=>{if(state.penLock!==false)b.dataset.pen='1';});
+    }
+    const block=()=>{e.stopImmediatePropagation();e.stopPropagation();if(e.cancelable)e.preventDefault();};
+    if(state.penLock!==false&&penSeen&&e.pointerType==='touch'){block();return;}
+    if(t==='pointerdown'){
+      if(penActiveId!==null&&penActiveId!==e.pointerId){block();return;}
+      penActiveId=e.pointerId;
+    }else if(penActiveId!==null&&penActiveId!==e.pointerId){block();return;}
+    if(t==='pointerup'||t==='pointercancel')penActiveId=null;
+  },true);
+});
+
+/* ---------- NÉT VIẾT CHỮ SỐ 0–9 (hộp 0..1, y hướng xuống) ---------- */
+const DIGIT_STROKES={
+ '0':(()=>{const p=[];for(let i=0;i<=24;i++){const a=-Math.PI/2-i/24*Math.PI*2;p.push([.5+.36*Math.cos(a),.5+.5*Math.sin(a)]);}return[{p,sm:false}]})(),
+ '1':[{p:[[.25,.22],[.55,0],[.55,1]],sm:false}],
+ '2':[{p:[[.12,.28],[.3,.05],[.6,.02],[.85,.22],[.75,.5],[.12,1]],sm:true},{p:[[.12,1],[.9,1]],sm:false}],
+ '3':[{p:[[.15,.12],[.4,0],[.75,.08],[.8,.3],[.5,.5],[.82,.68],[.8,.9],[.5,1],[.15,.88]],sm:true}],
+ '4':[{p:[[.65,0],[.08,.68],[.92,.68]],sm:false},{p:[[.65,.25],[.65,1]],sm:false}],
+ '5':[{p:[[.2,0],[.15,.48]],sm:false},{p:[[.15,.48],[.5,.38],[.82,.58],[.78,.88],[.48,1],[.12,.9]],sm:true},{p:[[.2,0],[.85,0]],sm:false}],
+ '6':[{p:[[.78,.05],[.45,.2],[.18,.55],[.2,.85],[.45,1],[.75,.88],[.8,.62],[.55,.5],[.25,.62]],sm:true}],
+ '7':[{p:[[.1,0],[.9,0],[.4,1]],sm:false}],
+ '8':[{p:[[.5,0],[.2,.12],[.25,.35],[.5,.5],[.8,.66],[.78,.9],[.5,1],[.22,.9],[.2,.66],[.5,.5],[.75,.35],[.8,.12],[.5,0]],sm:true}],
+ '9':[{p:[[.8,.3],[.62,.03],[.3,.05],[.18,.3],[.35,.52],[.7,.5],[.8,.3]],sm:true},{p:[[.8,.3],[.78,.7],[.55,.98],[.22,.93]],sm:true}]
+};
+function crSpline(pts){
+  const out=[];
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    for(let t=0;t<1;t+=.1){
+      const t2=t*t,t3=t2*t;
+      out.push([0,1].map(k=>.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3)));
+    }
+  }
+  out.push(pts[pts.length-1]);return out;
+}
+function densify(pts,step){
+  const out=[pts[0]];
+  for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.ceil(d/step));
+    for(let j=1;j<=k;j++)out.push([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k]);
+  }
+  return out;
+}
+
 function gPenTrace(){
   const R=state.rounds;
   let n=0,ok=0,penColor='#ffd86f',cleanup=null,activeCat=null;
@@ -1760,11 +1948,12 @@ function gPenTrace(){
     {sym:'( )', name:'parentheses', vi:'Dấu ngoặc đơn', speech:'Parentheses!'}
   ];
   const PEN_CATS=[
-    {id:'numbers', name:'Trace Numbers', vi:'Tô số (1–'+maxNum+')', em:'🔢', color:'linear-gradient(160deg,#b388ff,#6a3de8)'},
+    {id:'numbers', name:'Trace Numbers', vi:'Tô từng số theo thứ tự nét (1–'+Math.min(50,state.traceMax||20)+')', em:'🔢', color:'linear-gradient(160deg,#b388ff,#6a3de8)'},
     {id:'letters', name:'Trace Letters', vi:'Tô chữ cái (A–Z)', em:'🔤', color:'linear-gradient(160deg,#ff9a56,#ff5e7e)'},
     {id:'shapes',  name:'Trace Shapes',  vi:'Tô hình học', em:'🔺', color:'linear-gradient(160deg,#ff758c,#ff7eb3)'},
     {id:'punct',   name:'Punctuation',   vi:'Tô dấu câu (. , ? !)', em:'❗', color:'linear-gradient(160deg,#6dd5fa,#2b7de9)'},
-    {id:'connect', name:'Connect Pairs', vi:'Nối cặp tương ứng', em:'🔗', color:'linear-gradient(160deg,#7be495,#1fa87a)'}
+    {id:'connect', name:'Connect Pairs', vi:'Nối hình màu sắc', em:'🔗', color:'linear-gradient(160deg,#7be495,#1fa87a)'},
+    {id:'connect_count', name:'Match Numbers', vi:'Nối số với số lượng (có màu)', em:'🔢', color:'linear-gradient(160deg,#ffcf56,#f59e0b)'}
   ];
 
   function openCatMenu(){
@@ -1789,7 +1978,7 @@ function gPenTrace(){
   }
 
   function startCategory(catId){
-    activeCat=catId;n=0;ok=0;
+    activeCat=catId;n=0;ok=0;if(catId==='numbers')buildNumSeq();
     gOpen(GAMES[5],R);
     againFn=()=>startCategory(catId);
     next();
@@ -1799,10 +1988,179 @@ function gPenTrace(){
     if(cleanup){cleanup();cleanup=null;}
     if(n>=R)return gFinish(ok);
     if(activeCat==='connect') renderConnectRound();
+    else if(activeCat==='connect_count') renderConnectCountRound();
     else renderTraceRound(activeCat);
   }
 
+  /* ===== TÔ TỪNG SỐ: có mũi tên thứ tự nét, chấm xuất phát, tự chấm đạt khi bút đi đủ qua nét ===== */
+  let numSeq=[];
+  function buildNumSeq(){
+    const hi=Math.max(9,Math.min(50,state.traceMax||20));
+    numSeq=shuffle(Array.from({length:hi},(_,i)=>i+1)).slice(0,Math.max(R,1));
+  }
+  function renderNumberTrace(){
+    if(!numSeq.length)buildNumSeq();
+    const num=numSeq[n%numSeq.length];
+    const word=numToWord(num);
+    const digits=String(num).split('');
+    setGuide('gameGuideBar','g_pen_trace');
+    $('#gArea').innerHTML=`<div class="pen-wrap">
+      <div class="prompt"><button class="round" id="gRep">🔊</button>
+        <div class="bubble">Tô số ${num}<div style="font-size:15px;opacity:.85;font-weight:700;margin-top:2px">Trace the number ${word}</div></div></div>
+      <div class="pen-bar">
+        <button class="pen-tool" id="penCatBack">📂 Danh mục</button>
+        ${COLORS.map(c=>`<button class="pen-swatch ${c===penColor?'on':''}" data-c="${c}" style="background:${c}" aria-label="color"></button>`).join('')}
+        <button class="pen-tool" id="penClear">🧹 Xóa nét</button>
+        <button class="pen-tool" id="penDemo">👀 Xem mẫu</button>
+      </div>
+      <div class="canvas-box">
+        <canvas id="penGuide"></canvas><canvas id="penCanvas"></canvas>
+        <div class="pen-badge" id="penModeBadge">✏️ Bút / Ngón tay</div>
+      </div>
+      <button class="pen-tool" id="penSkip" style="align-self:center;padding:10px 26px;font-size:18px">Số khác ⏭</button>
+    </div>`;
+    const speak=()=>say2(`Tô số ${viNum(num)}.`,`Trace the number ${word}!`);
+    $('#gRep').onclick=speak;
+    $('#penCatBack').onclick=()=>{sfx.tap();openCatMenu();};
+    speak();
+
+    const canvas=$('#penCanvas'),gc=$('#penGuide'),ctx=canvas.getContext('2d'),g=gc.getContext('2d');
+    let W=0,H=0,tol=24,lw=16,strokes=[],done=[],upts=[],drawing=false,lastPt=null,demoT=null,demo=null,finished=false;
+
+    function layout(){
+      const r=canvas.parentElement.getBoundingClientRect();
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      W=r.width;H=r.height;
+      [canvas,gc].forEach(c=>{c.width=Math.max(1,W*dpr);c.height=Math.max(1,H*dpr);});
+      ctx.setTransform(dpr,0,0,dpr,0,0);g.setTransform(dpr,0,0,dpr,0,0);
+      let dh=Math.min(H*0.7,W*0.9),dw=dh*0.62,gap=dh*0.24;
+      const tot=digits.length*dw+(digits.length-1)*gap;
+      if(tot>W*0.86){const s=W*0.86/tot;dh*=s;dw*=s;gap*=s;}
+      const total=digits.length*dw+(digits.length-1)*gap;
+      const ox0=(W-total)/2,oy=(H-dh)/2;
+      strokes=[];
+      digits.forEach((d,di)=>DIGIT_STROKES[d].forEach(s=>{
+        const base=s.sm?crSpline(s.p):s.p;
+        strokes.push(densify(base.map(([x,y])=>[ox0+di*(dw+gap)+x*dw,oy+y*dh]),Math.max(6,dh/40)));
+      }));
+      tol=Math.max(26,dh*0.17);lw=Math.max(14,dh*0.085);
+      if(done.length!==strokes.length)done=strokes.map(()=>false);
+      drawGuide();
+    }
+    function path(pts,upto){g.beginPath();const m=upto==null?pts.length:upto;for(let k=0;k<m;k++)k?g.lineTo(pts[k][0],pts[k][1]):g.moveTo(pts[k][0],pts[k][1]);}
+    function badge(p,label,hot){
+      g.save();g.setLineDash([]);g.beginPath();g.arc(p[0],p[1],lw*(hot?1.05:.8),0,Math.PI*2);
+      g.fillStyle=hot?'#3ecf8e':'rgba(255,255,255,.85)';g.fill();
+      g.fillStyle=hot?'#fff':'#4b2bb5';g.font=`900 ${Math.round(lw*(hot?1.2:.95))}px -apple-system,system-ui,sans-serif`;
+      g.textAlign='center';g.textBaseline='middle';g.fillText(label,p[0],p[1]+1);g.restore();
+    }
+    function arrow(pts){
+      const k=Math.max(1,Math.floor(pts.length*.3)),a=pts[k-1],b=pts[Math.min(pts.length-1,k+1)];
+      const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),s=lw*.95,p=pts[k];
+      g.save();g.setLineDash([]);g.translate(p[0],p[1]);g.rotate(ang);g.fillStyle='#ffd86f';
+      g.beginPath();g.moveTo(s,0);g.lineTo(-s*.6,-s*.7);g.lineTo(-s*.6,s*.7);g.closePath();g.fill();g.restore();
+    }
+    function drawGuide(){
+      g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
+      strokes.forEach((pts,i)=>{
+        path(pts);
+        if(done[i]){g.setLineDash([]);g.strokeStyle='rgba(94,231,160,.5)';g.lineWidth=lw*1.1;}
+        else{g.setLineDash([lw*.9,lw*.9]);g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=lw*.6;}
+        g.stroke();
+      });
+      g.setLineDash([]);
+      const cur=done.findIndex(x=>!x);
+      strokes.forEach((pts,i)=>{if(!done[i]){if(i===cur)arrow(pts);}});
+      strokes.forEach((pts,i)=>{if(!done[i])badge(pts[0],String(i+1),i===cur);});
+      if(demo){
+        for(let i=0;i<=demo.si;i++){
+          g.strokeStyle='#ff9f43';g.lineWidth=lw*.9;path(strokes[i],i<demo.si?null:demo.k+1);g.stroke();
+        }
+        const p=strokes[demo.si][Math.min(demo.k,strokes[demo.si].length-1)];
+        g.fillStyle='#ff6b6b';g.beginPath();g.arc(p[0],p[1],lw*1.1,0,Math.PI*2);g.fill();
+      }
+    }
+    function stopDemo(){if(demoT){clearInterval(demoT);demoT=null;}demo=null;}
+    function playDemo(){
+      stopDemo();if(!strokes.length)return;let si=0,k=0;
+      demoT=setInterval(()=>{
+        if(!gOn||finished){stopDemo();drawGuide();return;}
+        const pts=strokes[si];k+=Math.max(1,Math.round(pts.length/24));
+        if(k>=pts.length){si++;k=0;if(si>=strokes.length){stopDemo();drawGuide();return;}}
+        demo={si,k};drawGuide();
+      },35);
+      gTimers.push(demoT);
+    }
+    layout();canvas._strokes=()=>strokes;
+    gLater(playDemo,500);
+
+    $('.pen-bar').onclick=e=>{
+      const sw=e.target.closest('.pen-swatch');
+      if(sw){penColor=sw.dataset.c;document.querySelectorAll('.pen-swatch').forEach(x=>x.classList.toggle('on',x===sw));sfx.tap();}
+    };
+    $('#penClear').onclick=()=>{sfx.tap();stopDemo();ctx.clearRect(0,0,W,H);upts=[];done=strokes.map(()=>false);finished=false;drawGuide();};
+    $('#penDemo').onclick=()=>{sfx.tap();playDemo();};
+    $('#penSkip').onclick=()=>{sfx.tap();stopDemo();n++;next();};
+
+    const getPos=e=>{const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,p:e.pressure||.5,isPen:e.pointerType==='pen'};};
+    const addPt=pt=>{
+      if(lastPt){
+        const d=Math.hypot(pt.x-lastPt.x,pt.y-lastPt.y),k=Math.max(1,Math.ceil(d/(tol/2)));
+        for(let j=1;j<=k;j++)upts.push([lastPt.x+(pt.x-lastPt.x)*j/k,lastPt.y+(pt.y-lastPt.y)*j/k]);
+      }else upts.push([pt.x,pt.y]);
+      lastPt=pt;
+    };
+    const onDown=e=>{
+      e.preventDefault();if(finished)return;
+      stopDemo();drawGuide();
+      try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+      drawing=true;lastPt=null;
+      const pt=getPos(e);
+      if(pt.isPen)$('#penModeBadge').textContent=state.penLock!==false?'🖊️ Đang dùng bút · tay đã khóa':'🖊️ Bút';
+      ctx.beginPath();ctx.moveTo(pt.x,pt.y);addPt(pt);
+    };
+    const onMove=e=>{
+      if(!drawing)return;e.preventDefault();
+      const pt=getPos(e);
+      ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=penColor;
+      ctx.lineWidth=pt.isPen?(10+pt.p*14):16;
+      ctx.lineTo(pt.x,pt.y);ctx.stroke();addPt(pt);
+    };
+    function evaluate(){
+      if(finished||!upts.length)return;
+      const covered=i=>{let hit=0;for(const p of strokes[i]){for(let u=0;u<upts.length;u++){if(Math.hypot(p[0]-upts[u][0],p[1]-upts[u][1])<=tol){hit++;break;}}}return hit/strokes[i].length;};
+      const all=strokes.flat();let off=0,cnt=0;
+      for(let u=0;u<upts.length;u+=3){cnt++;let near=false;for(const p of all){if(Math.hypot(p[0]-upts[u][0],p[1]-upts[u][1])<=tol*2){near=true;break;}}if(!near)off++;}
+      if(cnt&&off/cnt>.4){
+        say2('Tô theo nét chấm nhé!','Follow the dotted line!');sfx.no();
+        ctx.clearRect(0,0,W,H);upts=[];drawGuide();return;
+      }
+      let any=false;
+      strokes.forEach((_,i)=>{if(!done[i]&&covered(i)>=.8){done[i]=true;any=true;}});
+      if(any){sfx.tap();drawGuide();}
+      if(done.length&&done.every(Boolean)){
+        finished=true;sfx.ok();confetti(18);coach();
+        touch('numbers',word,true);gStar(n);ok++;n++;
+        say2(`${viNum(num)}! Giỏi quá!`,`${word}! `+PRAISE[Math.random()*PRAISE.length|0]);
+        gLater(next,1900);
+      }
+    }
+    const onUp=()=>{if(!drawing)return;drawing=false;lastPt=null;evaluate();};
+    canvas.addEventListener('pointerdown',onDown);
+    canvas.addEventListener('pointermove',onMove);
+    canvas.addEventListener('pointerup',onUp);
+    canvas.addEventListener('pointercancel',onUp);
+    cleanup=()=>{
+      stopDemo();
+      canvas.removeEventListener('pointerdown',onDown);
+      canvas.removeEventListener('pointermove',onMove);
+      canvas.removeEventListener('pointerup',onUp);
+      canvas.removeEventListener('pointercancel',onUp);
+    };
+  }
+
   function renderTraceRound(catId){
+    if(catId==='numbers')return renderNumberTrace();
     let label='',subVi='',spoken='',drawGuide=null,tid='numbers',wordKey='one';
 
     if(catId==='shapes'){
@@ -1893,22 +2251,27 @@ function gPenTrace(){
         ctx.restore();
       };
     }else{
-      const num=1+(Math.random()*maxNum|0);
-      wordKey=numToWord(num);
-      label=`Trace number ${num} (${wordKey})!`;
-      subVi=`Số ${num}`;
-      spoken=`Trace number ${wordKey}!`;
-      tid='numbers';
-      drawGuide=(ctx,w,h)=>{
+      const startNum = 1 + ((n * 3) % Math.max(1, maxNum - 2));
+      const nums = [startNum, startNum + 1, startNum + 2].filter(x => x <= maxNum);
+      while (nums.length < 3) nums.push(nums[nums.length - 1] + 1);
+      wordKey = numToWord(nums[0]);
+      label = `Trace numbers ${nums.join(', ')}!`;
+      subVi = `Tô 3 số: ${nums.join(' – ')}`;
+      spoken = `Trace numbers ${nums.map(numToWord).join(', ')}!`;
+      tid = 'numbers';
+      drawGuide = (ctx, w, h) => {
         ctx.save();
-        const fs=Math.min(w*0.50,h*0.70);
-        ctx.font=`900 ${fs}px -apple-system, "Nunito", system-ui, sans-serif`;
-        ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillStyle='rgba(255,255,255,0.10)';
-        ctx.fillText(String(num),w/2,h/2+fs*0.04);
-        ctx.strokeStyle='rgba(255,255,255,0.36)';
-        ctx.lineWidth=6;ctx.setLineDash([14,12]);
-        ctx.strokeText(String(num),w/2,h/2+fs*0.04);
+        const fs = Math.min(w * 0.24, h * 0.62);
+        ctx.font = `900 ${fs}px -apple-system, "Nunito", system-ui, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(255,255,255,0.10)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.38)';
+        ctx.lineWidth = 6; ctx.setLineDash([14, 12]);
+        const xs = [w * 0.22, w * 0.5, w * 0.78];
+        nums.forEach((numVal, idx) => {
+          ctx.fillText(String(numVal), xs[idx], h / 2 + fs * 0.04);
+          ctx.strokeText(String(numVal), xs[idx], h / 2 + fs * 0.04);
+        });
         ctx.restore();
       };
     }
@@ -2070,9 +2433,7 @@ function gPenTrace(){
         ctx.lineWidth=isAct?6:4;
         ctx.strokeStyle=isDone?'#3ecf8e':(isAct?'#ffd86f':'#7c4dff');
         ctx.stroke();
-        if(nd.side==='R'&&!isDone&&state.level>=3){
-          ctx.filter='brightness(0) opacity(0.8)';
-        }
+        /* Giữ nguyên màu sắc sinh động cho cả hai cột khi nối hình */
         const label=nd.it[2]==='shapes'?'🔷':nd.it[1];
         ctx.font=`${Math.round(nd.r*1.15)}px -apple-system, "Apple Color Emoji", sans-serif`;
         ctx.textAlign='center';ctx.textBaseline='middle';
@@ -2106,6 +2467,170 @@ function gPenTrace(){
           sfx.ok();confetti(10);say('Yay! '+activeNode.it[0]);
           activeNode=null;curPt=null;drawScene();
           if(solved.size===pairsCount){
+            gStar(n);ok++;n++;
+            gLater(next,1300);
+          }
+        }else{
+          sfx.no();activeNode=null;curPt=null;drawScene();
+        }
+        return;
+      }
+      drawScene();
+    };
+    const onUp=()=>{if(activeNode){activeNode=null;curPt=null;drawScene();}};
+
+    canvas.addEventListener('pointerdown',onDown);
+    canvas.addEventListener('pointermove',onMove);
+    canvas.addEventListener('pointerup',onUp);
+    canvas.addEventListener('pointercancel',onUp);
+    cleanup=()=>{
+      canvas.removeEventListener('pointerdown',onDown);
+      canvas.removeEventListener('pointermove',onMove);
+      canvas.removeEventListener('pointerup',onUp);
+      canvas.removeEventListener('pointercancel',onUp);
+    };
+  }
+
+  function renderConnectCountRound(){
+    const mxv=Math.max(5,Math.min(10,state.mathMax||10));
+    const variant=['count','sum','word'][n%3];
+    const TXT={count:['Nối số với đúng số hình','Match each number to the right number of pictures!'],
+               sum:['Nối phép tính với kết quả','Match each sum to its answer!'],
+               word:['Nối số với chữ','Match each number to its word!']}[variant];
+    const ems=shuffle(['🐟','🌸','🍎','🍓','⭐','🐥','🚗','🎈','🐶','🍪']);
+    const vals=shuffle(Array.from({length:mxv-1},(_,i)=>i+2)).slice(0,4).sort((x,y)=>x-y);
+    const numColors=['#facc15','#f472b6','#38bdf8','#a78bfa','#4ade80'];
+    const leftItems=vals.map((v,idx)=>{
+      let label=String(v),sayL=numToWord(v);
+      if(variant==='sum'){const a1=1+(Math.random()*(v-1)|0),b1=v-a1;label=a1+'+'+b1;sayL=numToWord(a1)+' plus '+numToWord(b1);}
+      return {idx,n:v,em:ems[idx],name:numToWord(v),label,sayL,variant,fill:numColors[idx%5]};
+    });
+    const rightItems=shuffle(leftItems.map(o=>({...o})));
+
+    setGuide('gameGuideBar','g_pen_connect');
+    $('#gArea').innerHTML=`<div class="pen-wrap">
+      <div class="prompt"><button class="round" id="gRep">🔊</button><div class="bubble">${TXT[1]}</div></div>
+      <div class="pen-bar">
+        <button class="pen-tool" id="penCatBack">📂 Danh mục</button>
+      </div>
+      <div class="canvas-box">
+        <canvas id="penCanvas"></canvas>
+        <div class="pen-badge">✏️ Nối bên trái với đúng ô bên phải</div>
+      </div>
+    </div>`;
+
+    const speakIt=()=>say2(TXT[0],TXT[1]);
+    $('#gRep').onclick=speakIt;
+    $('#penCatBack').onclick=()=>{sfx.tap();openCatMenu();};
+    speakIt();
+
+    const canvas=$('#penCanvas');
+    const ctx=canvas.getContext('2d');
+    let W=300,H=220,nodesL=[],nodesR=[],solved=new Set(),activeNode=null,curPt=null;
+
+    function layoutNodes(){
+      const r=canvas.parentElement.getBoundingClientRect();
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      W=Math.max(300,r.width);H=Math.max(220,r.height);
+      canvas.width=W*dpr;canvas.height=H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const count = leftItems.length;
+      const boxH = Math.min(82, Math.max(46, (H / (count + 0.6)) * 0.82));
+      const boxWL = Math.min(110, Math.max(68, W * 0.16));
+      const boxWR = Math.min(220, Math.max(130, W * 0.34));
+      const lx = Math.max(boxWL/2 + 24, W * 0.22);
+      const rx = Math.min(W - boxWR/2 - 24, W * 0.76);
+      nodesL = leftItems.map((obj, i) => ({...obj, x:lx, y:(H/(count+0.4))*(i+0.7), w:boxWL, h:boxH, side:'L'}));
+      nodesR = rightItems.map((obj, i) => ({...obj, x:rx, y:(H/(count+0.4))*(i+0.7), w:boxWR, h:boxH, side:'R'}));
+    }
+
+    function drawRoundRect(x, y, w, h, rad){
+      ctx.beginPath();
+      ctx.moveTo(x+rad, y);
+      ctx.lineTo(x+w-rad, y);
+      ctx.quadraticCurveTo(x+w, y, x+w, y+rad);
+      ctx.lineTo(x+w, y+h-rad);
+      ctx.quadraticCurveTo(x+w, y+h, x+w-rad, y+h);
+      ctx.lineTo(x+rad, y+h);
+      ctx.quadraticCurveTo(x, y+h, x, y+h-rad);
+      ctx.lineTo(x, y+rad);
+      ctx.quadraticCurveTo(x, y, x+rad, y);
+      ctx.closePath();
+    }
+
+    function drawScene(){
+      ctx.clearRect(0,0,W,H);
+      solved.forEach(idx=>{
+        const a=nodesL.find(x=>x.idx===idx),b=nodesR.find(x=>x.idx===idx);
+        if(!a||!b)return;
+        ctx.save();
+        ctx.strokeStyle='#3ecf8e';ctx.lineWidth=10;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(a.x+a.w/2,a.y);ctx.lineTo(b.x-b.w/2,b.y);ctx.stroke();
+        ctx.restore();
+      });
+      if(activeNode&&curPt){
+        ctx.save();
+        ctx.strokeStyle='#ffd86f';ctx.lineWidth=10;ctx.lineCap='round';
+        const sx = activeNode.side==='L' ? activeNode.x+activeNode.w/2 : activeNode.x-activeNode.w/2;
+        ctx.beginPath();ctx.moveTo(sx,activeNode.y);ctx.lineTo(curPt.x,curPt.y);ctx.stroke();
+        ctx.restore();
+      }
+      [...nodesL,...nodesR].forEach(nd=>{
+        const isDone=solved.has(nd.idx);
+        const isAct=activeNode===nd;
+        ctx.save();
+        drawRoundRect(nd.x-nd.w/2, nd.y-nd.h/2, nd.w, nd.h, 16);
+        ctx.fillStyle=isDone?'#d9ffe9':(isAct?'#fff3bf':'#ffffff');
+        ctx.fill();
+        ctx.lineWidth=isAct?6:4;
+        ctx.strokeStyle=isDone?'#3ecf8e':(isAct?'#ffd86f':'#84cc16');
+        ctx.stroke();
+        const fitText=(txt,w,h0)=>{let fs=Math.round(h0);const f=q=>`900 ${q}px -apple-system,"Nunito",system-ui,sans-serif`;ctx.font=f(fs);while(fs>12&&ctx.measureText(txt).width>w-14){fs-=2;ctx.font=f(fs);}};
+        const textNode=(txt,color)=>{ctx.textAlign='center';ctx.textBaseline='middle';fitText(txt,nd.w,nd.h*0.66);ctx.fillStyle=color;ctx.fillText(txt,nd.x,nd.y+2);ctx.lineWidth=2.5;ctx.strokeStyle='rgba(0,0,0,0.28)';ctx.strokeText(txt,nd.x,nd.y+2);};
+        const emojiNode=()=>{
+          const nn=nd.n,rows=nn<=3?1:2,perRow=Math.ceil(nn/rows);
+          let fs=Math.round(nd.h*(rows===1?0.56:0.42));
+          fs=Math.min(fs,Math.floor((nd.w-10)/(perRow*0.85)));
+          const gap=Math.min(fs*1.12,(nd.w-fs-10)/Math.max(1,perRow-1));
+          ctx.font=`${fs}px -apple-system, "Apple Color Emoji", sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+          for(let r=0;r<rows;r++){
+            const cnt=r===0?perRow:nn-perRow,sx=nd.x-gap*(cnt-1)/2,yy=rows===1?nd.y+2:nd.y+(r===0?-nd.h*0.2:nd.h*0.22);
+            for(let k=0;k<cnt;k++)ctx.fillText(nd.em,sx+k*gap,yy);
+          }
+        };
+        if(nd.side==='L')textNode(nd.label,nd.fill);
+        else if(nd.variant==='count')emojiNode();
+        else if(nd.variant==='sum')textNode(String(nd.n),'#0ea5e9');
+        else textNode(nd.name,'#16a34a');
+        ctx.restore();
+      });
+    }
+
+    layoutNodes();drawScene();
+
+    const getPos=e=>{const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+    const hitNode=(pt,list)=>list.find(nd=>!solved.has(nd.idx)&&Math.abs(pt.x-nd.x)<=nd.w/2+12&&Math.abs(pt.y-nd.y)<=nd.h/2+10);
+
+    const onDown=e=>{
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      const pt=getPos(e);
+      const nd=hitNode(pt,nodesL)||hitNode(pt,nodesR);
+      if(nd){activeNode=nd;curPt=pt;sfx.tap();say(nd.side==='L'?nd.sayL:nd.name);drawScene();}
+    };
+    const onMove=e=>{
+      if(!activeNode)return;
+      e.preventDefault();
+      curPt=getPos(e);
+      const targetList=activeNode.side==='L'?nodesR:nodesL;
+      const target=hitNode(curPt,targetList);
+      if(target){
+        if(target.idx===activeNode.idx){
+          solved.add(activeNode.idx);
+          touch('numbers',activeNode.name,true);
+          sfx.ok();confetti(10);say('Yay! '+activeNode.name);
+          activeNode=null;curPt=null;drawScene();
+          if(solved.size===leftItems.length){
             gStar(n);ok++;n++;
             gLater(next,1300);
           }
@@ -2407,6 +2932,9 @@ function renderSettings(){
   $('#sMode').value=state.mode;$('#sPer').value=String(state.perDay);
   $('#sNew').value=String(state.newPerDay);$('#sRounds').value=String(state.rounds);
   $('#sUiMode').value=state.uiMode||'auto';
+  $('#sTraceMax').value=String(state.traceMax||20);$('#sMathMax').value=String(state.mathMax||10);
+  $('#sMathMode').value=state.mathMode||'both';$('#sMathVis').checked=state.mathVis!==false;
+  $('#sBilingual').checked=state.bilingual!==false;$('#sPenLock').checked=state.penLock!==false;
   $('#sBgTheme').value=state.bgTheme||'purple';
   $('#sPhotoThemes').innerHTML=THEMES.filter(t=>PHOTO_ELIGIBLE.includes(t.id)).map(t=>{
     const on=isPhotoTheme(t.id);
@@ -2504,7 +3032,7 @@ function renderSettings(){
         const isOn = !state.off[g.id];
         return `<div class="grp-game-card">
           <div class="grp-game-top">
-            <div><div class="grp-game-title">${g.em} ${g.vi}</div><div class="grp-game-en">(${g.name})</div></div>
+            <div><div class="grp-game-title">${g.em} ${g.vi}${g.adult?' 👨‍👩‍👧':''}</div><div class="grp-game-en">(${g.name})</div></div>
             <button type="button" class="grp-toggle-btn ${isOn?'':'off'}" data-gid="${g.id}">${isOn?'Bật':'Tắt'}</button>
           </div>
         </div>`;
@@ -2559,6 +3087,12 @@ $('#cPairs').onchange=e=>setCustom('pairsStart',+e.target.value);
 $('#cSimple').onchange=e=>setCustom('simple',e.target.checked);
 $('#cHint').onchange=e=>setCustom('hint',e.target.checked);
 $('#sRegen').onclick=()=>{resetDaily();renderToday();};
+$('#sTraceMax').onchange=e=>{state.traceMax=+e.target.value;save();};
+$('#sMathMax').onchange=e=>{state.mathMax=+e.target.value;save();};
+$('#sMathMode').onchange=e=>{state.mathMode=e.target.value;save();};
+$('#sMathVis').onchange=e=>{state.mathVis=e.target.checked;save();};
+$('#sBilingual').onchange=e=>{state.bilingual=e.target.checked;save();};
+$('#sPenLock').onchange=e=>{state.penLock=e.target.checked;save();};
 $('#sUiMode').onchange=e=>{
   state.uiMode=e.target.value;save();applyUiMode();
 };
@@ -2831,7 +3365,7 @@ $('#pImport').onclick = async () => {
 };
 $('#pReset').onclick=()=>{
   if(confirm('Xóa toàn bộ điểm, tiến độ và lịch học? (Cài đặt được giữ lại)')){
-    const keep={muted:state.muted,voice:state.voice,rate:state.rate,uiMode:state.uiMode,bgTheme:state.bgTheme,photoThemes:state.photoThemes,level:state.level,custom:state.custom,lvlVer:3,mode:state.mode,perDay:state.perDay,newPerDay:state.newPerDay,rounds:state.rounds,off:state.off};
+    const keep={muted:state.muted,voice:state.voice,rate:state.rate,uiMode:state.uiMode,bgTheme:state.bgTheme,photoThemes:state.photoThemes,level:state.level,custom:state.custom,lvlVer:3,mode:state.mode,perDay:state.perDay,newPerDay:state.newPerDay,rounds:state.rounds,off:state.off,traceMax:state.traceMax,bilingual:state.bilingual,mathMode:state.mathMode,mathMax:state.mathMax,mathVis:state.mathVis,penLock:state.penLock};
     state=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);save();refreshStars();renderHome();openParent();
   }
 };
