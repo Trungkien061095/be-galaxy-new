@@ -1042,7 +1042,11 @@ function unlockAudio(){
     s.buffer=b;s.connect(actx.destination);s.start(0);
   }catch(e){}
   try{if(!silentEl)silentEl={src:makeSilentWav()};voiceEl.src=silentEl.src;const pr=voiceEl.play();if(pr&&pr.catch)pr.catch(()=>{});setTimeout(()=>{try{voiceEl.pause()}catch(e){}},120);}catch(e){}
-  try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}}catch(e){}
+  try{if(window.speechSynthesis){
+    if(!voice)pickVoice();if(!viVoice)pickViVoice();
+    const w=(l,v)=>{const u=new SpeechSynthesisUtterance('.');u.lang=l;u.volume=0;u.rate=2;if(v)u.voice=v;speechSynthesis.speak(u);};
+    w('en-US',voice);w('vi-VN',viVoice);   // làm nóng sẵn 2 giọng để câu đầu tiên không bị trễ
+  }}catch(e){}
 }
 ['touchstart','touchend','click'].forEach(ev=>document.addEventListener(ev,unlockAudio,{once:true,passive:true}));
 
@@ -3588,6 +3592,7 @@ if('serviceWorker' in navigator){
       document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{});});
     }).catch(()=>{});
   });
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='updated'){pendingReload=true;reloadIfIdle();}});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(!hadController)return;          // lần cài đầu tiên thì không cần tải lại
     pendingReload=true;reloadIfIdle();
